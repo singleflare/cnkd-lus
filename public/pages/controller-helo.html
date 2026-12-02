@@ -9,6 +9,11 @@
 
 <body>
   <style>
+    @font-face {
+      font-family: 'Helvetica';
+      src: url('../gpx/HelveticaNeueLTStd-MdCn.otf.TTF') format('truetype');
+    }
+
     body {
       background-color: black;
       aspect-ratio: 16/9;
@@ -21,7 +26,8 @@
       font-family: 'Arial';
     }
 
-    span {
+    span,
+    div {
       color: white;
     }
 
@@ -36,17 +42,25 @@
       color: black;
     }
 
-    #controlLetters {
-      position: relative;
-      display: grid;
-      grid-template-columns: repeat(14, 1fr);
-      grid-template-rows: repeat(4, 1fr);
-      width: 100%;
+    table,
+    th,
+    td {
+      border: 1px solid white;
+      border-collapse: collapse;
+      font-size: 12pt;
     }
 
+    td>* {
+      font-size: 12pt;
+    }
+
+    #controlLetters {}
+
     .letterBtn {
-      height: 50px;
-      font-size: 30pt;
+      height: 40px;
+      font-size: 25pt;
+      padding-top: 2px;
+      font-family: 'Arial';
     }
 
     .letterBtn:hover {
@@ -173,6 +187,31 @@
       padding: 6px 8px;
       box-sizing: border-box;
     }
+
+    #roundInfos {
+      color: white;
+      text-align: center;
+    }
+
+    #roundInfos>* {
+      border: 1px solid white;
+    }
+
+    .playerMain * {
+      height: 30px;
+    }
+
+    tr td:nth-child(2) {
+      background: #FF000055;
+    }
+
+    tr td:nth-child(3) {
+      background: #ffff0055;
+    }
+
+    tr td:nth-child(4) {
+      background: #0000ff55;
+    }
   </style>
   <iframe src='./puzzle.html' id='puzzleWeb'
     style='aspect-ratio: 16/9;transform-origin: top left;scale: 0.33;width: 1920px;left:0;position: absolute;'></iframe>
@@ -186,54 +225,219 @@
       style='aspect-ratio: 16/9;transform-origin: top left;width: 1920px;position: absolute;'></iframe>
   </div>
   <div style='display:flex'>
-    <div style='width:640px;padding:5px;box-sizing:border-box;position:relative;top:360px;'>
-      <div id="controlLetters">
+    <div style='position:relative;width:640px;top:360px;'>
+      <div id='roundInfos' class='flexContainer'>
+        <div id='roundName'>-</div>
+        <div id='roundType'>-</div>
+        <div id='category'>-</div>
       </div>
-      <div style='display:grid;grid-template-rows: repeat(2,1fr);grid-template-columns: repeat(15,1fr);'
-        id='individualLetters'>
-        <button>A</button>
-        <button>Ă</button>
-        <button>Â</button>
-        <button>B</button>
-        <button>C</button>
-        <button>D</button>
-        <button>Đ</button>
-        <button>E</button>
-        <button>Ê</button>
-        <button>G</button>
-        <button>H</button>
-        <button>I</button>
-        <button>K</button>
-        <button>L</button>
-        <button>M</button>
-        <button>N</button>
-        <button>O</button>
-        <button>Ô</button>
-        <button>Ơ</button>
-        <button>P</button>
-        <button>Q</button>
-        <button>R</button>
-        <button>S</button>
-        <button>T</button>
-        <button>U</button>
-        <button>Ư</button>
-        <button>V</button>
-        <button>X</button>
-        <button>Y</button>
-        <button>ĐB</button>
+      <div id="controlLetters"
+        style='position: relative;display: grid;grid-template-columns: repeat(16, 1fr);grid-template-rows: repeat(4, 1fr);width: 100%;'>
+        <button style='grid-row:1/5; font-size: 20pt;' id='prevRoundBtn'>🡄</button>
+        <button style='grid-column:16/16;grid-row:1/5; font-size: 20pt;' id='nextRoundBtn'>🡆</button>
+      </div>
+      <div style='display:grid;grid-template-columns: repeat(3,1fr);'>
+        <button id='undoOpenedLettersBtn' style='font-size:20pt'>↶</button>
+        <div style='display:grid;grid-template-rows: repeat(2,1fr);grid-template-columns: repeat(17,1fr);'
+          id='individualLetters'>
+          <button>A</button>
+          <button>Ă</button>
+          <button>Â</button>
+          <button>B</button>
+          <button>C</button>
+          <button>D</button>
+          <button>Đ</button>
+          <button>E</button>
+          <button>Ê</button>
+          <button>F</button>
+          <button>G</button>
+          <button>H</button>
+          <button>I</button>
+          <button>J</button>
+          <button>K</button>
+          <button>L</button>
+          <button>M</button>
+          <button>N</button>
+          <button>O</button>
+          <button>Ô</button>
+          <button>Ơ</button>
+          <button>P</button>
+          <button>Q</button>
+          <button>R</button>
+          <button>S</button>
+          <button>T</button>
+          <button>U</button>
+          <button>Ư</button>
+          <button>V</button>
+          <button>W</button>
+          <button>X</button>
+          <button>Y</button>
+          <button>Z</button>
+        </div>
+        <button onclick="socket.emit('individualLetter', 'NGHIA')">NGHIA</button>
       </div>
       <input type="file" id="fileInputNew" accept='.xlsx' />
-      <br>
-      <button id="prevRoundBtn">Ô chữ trước</button>
-      <button id="nextRoundBtn">Ô chữ sau</button>
-      <button id='undoOpenedLettersBtn'>Undo chữ đang mở</button>
       <hr>
       <span>Fortune frenzy</span>
       <button id="startFFPuzzle">Bắt đầu</button>
       <button id='solveAndNextFFPuzzle'>Đúng & ô tiếp theo</button>
       <button id="wrongAndNextFFPuzzle">Sai & ô tiếp theo</button>
+      <br>
+      <span>Ô chữ</span>
+      <button id='showPuzzle'>Hiện</button>
+      <button id='solvePuzzle'>Giải</button>
+      <button id='solvePuzzleGiaima'>Giải ô giải mã</button>
+      <br>
+      <span>Đoán nhanh</span>
+      <button id='openRandomTossup'>Bắt đầu</button>
+      <button id='stopOpenRandomTossup'>Dừng</button>
+      <button id='continueOpenRandomTossup'>Tiếp tục</button>
+      <br>
+      <span>Vòng quay cuối cùng</span>
+      <button id='finalSpinMode'>Tắt</button>
+      <button id='playFinalSpinBed'>Nhạc</button>
+      <br>
+      <span>Vòng đặc biệt</span>
+      <button id='show3Categories'>Hiện 3 chủ đề</button>
+      <button id='hide3Categories'>Ẩn 3 chủ đề</button>
+      <button id='playOtherLetters'>Nhạc 3 chữ cái</button>
+      <input id='letter1Input' type='text' style='width: 20px;'>
+      <input id='letter2Input' type='text' style='width: 20px;'>
+      <input id='letter3Input' type='text' style='width: 20px;'>
+      <input id='letter4Input' type='text' style='width: 20px;'>
+      <button id='playThinkGpx'>Suy nghĩ</button>
+      <button id='playAnswerGpx'>Trả lời</button>
+      <button id="solvePuzzleWin">Thắng</button>
+      <button id="solvePuzzleNoSound">Thua</button>
       <hr>
-      <span>Hiện ô chữ</span>
+      <div class='flexContainer'>
+        <button id='showThisRoundStats'>Hiện thống kê vòng này</button>
+        <!-- <button id='resetThisRoundStats'>Reset thống kê vòng này</button> -->
+        <button id='showTotalStats'>Hiện thống kê tổng</button>
+        <button id='resetTotalStats'>Reset thống kê tổng</button>
+      </div>
+      <table style='width:100%;text-align:center;'>
+        <tbody>
+          <tr>
+            <th style='width:140px'></th>
+            <th>NC1</th>
+            <th>NC2</th>
+            <th>NC3</th>
+          </tr>
+          <tr>
+            <th>Số lần quay</th>
+            <td>
+              <span>0</span>
+              <button id='addSpinsP1'>+</button>
+              <button id='subSpinsP1'>-</button>
+            </td>
+            <td>
+              <span>0</span>
+              <button id='addSpinsP2'>+</button>
+              <button id='subSpinsP2'>-</button>
+            </td>
+            <td>
+              <span>0</span>
+              <button id='addSpinsP3'>+</button>
+              <button id='subSpinsP3'>-</button>
+            </td>
+          </tr>
+          <tr>
+            <th>Số lần mất điểm</th>
+            <td>
+              <span>0</span>
+              <button id='addMdTimesP1'>+</button>
+              <button id='subMdTimesP1'>-</button>
+            </td>
+            <td>
+              <span>0</span>
+              <button id='addMdTimesP2'>+</button>
+              <button id='subMdTimesP2'>-</button>
+            </td>
+            <td>
+              <span>0</span>
+              <button id='addMdTimesP3'>+</button>
+              <button id='subMdTimesP3'>-</button>
+            </td>
+          </tr>
+          <tr>
+            <th>Số lần mất lượt</th>
+            <td>
+              <span>0</span>
+              <button id='addMlTimesP1'>+</button>
+              <button id='subMlTimesP1'>-</button>
+            </td>
+            <td>
+              <span>0</span>
+              <button id='addMlTimesP2'>+</button>
+              <button id='subMlTimesP2'>-</button>
+            </td>
+            <td>
+              <span>0</span>
+              <button id='addMlTimesP3'>+</button>
+              <button id='subMlTimesP3'>-</button>
+            </td>
+          </tr>
+          <tr>
+            <th>Số lần đúng</th>
+            <td>
+              <span>0</span>
+              <button id='addCorrectTimesP1'>+</button>
+              <button id='subCorrectTimesP1'>-</button>
+            </td>
+            <td>
+              <span>0</span>
+              <button id='addCorrectTimesP2'>+</button>
+              <button id='subCorrectTimesP2'>-</button>
+            </td>
+            <td>
+              <span>0</span>
+              <button id='addCorrectTimesP3'>+</button>
+              <button id='subCorrectTimesP3'>-</button>
+            </td>
+          </tr>
+          <tr>
+            <th>Số lần sai</th>
+            <td>
+              <span>0</span>
+              <button id='addWrongTimesP1'>+</button>
+              <button id='subWrongTimesP1'>-</button>
+            </td>
+            <td>
+              <span>0</span>
+              <button id='addWrongTimesP2'>+</button>
+              <button id='subWrongTimesP2'>-</button>
+            </td>
+            <td>
+              <span>0</span>
+              <button id='addWrongTimesP3'>+</button>
+              <button id='subWrongTimesP3'>-</button>
+            </td>
+          </tr>
+          <tr>
+            <th>Số lần sai liên tiếp</th>
+            <td>
+              <button id='setP1Qualify0'>0</button>
+              <button id='setP1Qualify1'>1</button>
+              <button id='setP1Qualify2'>2</button>
+              <button id='setP1Qualify3'>3</button>
+            </td>
+            <td>
+              <button id='setP2Qualify0'>0</button>
+              <button id='setP2Qualify1'>1</button>
+              <button id='setP2Qualify2'>2</button>
+              <button id='setP2Qualify3'>3</button>
+            </td>
+            <td>
+              <button id='setP3Qualify0'>0</button>
+              <button id='setP3Qualify1'>1</button>
+              <button id='setP3Qualify2'>2</button>
+              <button id='setP3Qualify3'>3</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <!-- <span>Hiện ô chữ</span>
       <button id="showPuzzle">Thường</button>
       <button id='showCrosswordPuzzle'>T.hoành</button>
       <button id="showGiaimaPuzzle">G.mã</button>
@@ -257,8 +461,8 @@
       <button id="solvePuzzleNoSound">Không tiếng</button>
       <br>
       <span>VQCC</span>
-      <button id='finalSpinMode'>VQCC:</button>
-      <button id='playFinalSpinBed'>Nhạc VQCC</button>
+      <button id='finalSpinMode'>Tắt</button>
+      <button id='playFinalSpinBed'>Nhạc</button>
       <hr>
       <span>VĐB</span>
       <button id='show3Categories'>Hiện 3 chủ đề</button>
@@ -274,7 +478,7 @@
       <input id='letter3Input' type='text' style='width: 20px;'>
       <input id='letter4Input' type='text' style='width: 20px;'>
       <button id='playThinkGpx'>Suy nghĩ</button>
-      <button id='playAnswerGpx'>Trả lời</button>
+      <button id='playAnswerGpx'>Trả lời</button> -->
     </div>
     <div style='width:640px;padding:5px;box-sizing:border-box;position:relative;top:360px;'>
       <div class='flexContainer'>
@@ -283,170 +487,171 @@
         <button id='resetWheel'>Reset nón về 0 độ</button>
       </div>
       <div class='flexContainer'>
-        <button id='showWheel1'>V1</button>
-        <button id='showWheel1WithBigMoney'>V1 đồi vận</button>
-        <button id='showWheel2'>V2</button>
-        <button id='showWheel3'>V3</button>
-        <button id='showWheel4'>V4</button>
-        <button id='showWheel5'>V5</button>
-        <button id='showWheelBonus'>VĐB</button>
+        <button id='showWheel1'>Vòng 1</button>
+        <button id='showWheel1WithBigMoney'>Vòng 1 đổi vận</button>
+        <button id='showWheel2'>Vòng 2</button>
+        <button id='showWheel3'>Vòng 3</button>
+        <button id='showWheel4'>Vòng 4</button>
+        <button id='showWheel5'>Vòng 5</button>
+        <button id='showWheelBonus'>Vòng đặc biệt</button>
       </div>
       <div class='flexContainer'>
-        <button id='indicatePlayer0'>Tắt</button>
-        <button id='unlockSpinBtn1'>Đỏ</button>
-        <button id='unlockSpinBtn2'>Vàng</button>
-        <button id='unlockSpinBtn3'>Xanh</button>
+        <button id='indicatePlayer0'>Tắt đèn kim</button>
+        <button id='unlockSpinBtn1'>Đèn kim đỏ</button>
+        <button id='unlockSpinBtn2'>Đèn kim vàng</button>
+        <button id='unlockSpinBtn3'>Đèn kim xanh</button>
       </div>
       <span>Thẻ/Ô trên nón</span>
-      <button id='toggleBm700' style='background-image:linear-gradient(90deg, #9F7CD3,#7A47C0);color:black'>800 BM
-        ML</button>
-      <button id='toggleBm300' style='background-image:linear-gradient(90deg, #9F7CD3,#7A47C0);color:black'>700 BM
+      <button id='toggleBm700' style='background-image:linear-gradient(90deg, #9F7CD3,#7A47C0);color:black'>800 BÍ MẬT
+        MẤT LƯỢT</button>
+      <button id='toggleBm300' style='background-image:linear-gradient(90deg, #9F7CD3,#7A47C0);color:black'>700 BÍ MẬT
         800</button>
-      <button id='toggleHalf500450300' style='color:#301BBE;background:white'>450 1/2 300</button>
-      <button id='toggleHalf500350900' style='color:#301BBE;background:white'>350 1/2 900</button>
-      <button id='toggleNd' style='background-image:linear-gradient(#E8CF32,#645B35);color:white'>NĐ</button>
-      <button id='toggleCh' style='background:#E7528B;color:#9EE243'>CH</button>
-      <button id='togglePt' style='background:red;color:white'>PT</button>
-      <button id='toggle1mil' style='background:#52EA23;color:black'>1M</button>
-      <button id='toggleTl' style='background:#22BF18;color:#FFC50D'>TL</button>
-      <button id='toggleMm' style='background:#10336B;color:white'>MM</button>
+      <button id='toggleHalf500450300' style='color:#301BBE;background:white'>450 1/2GL 300</button>
+      <button id='toggleHalf500350900' style='color:#301BBE;background:white'>350 1/2GL 900</button>
+      <button id='toggleNd' style='background-image:linear-gradient(#E8CF32,#645B35);color:white'>NHÂN ĐÔI</button>
+      <button id='toggleCh' style='background:#E7528B;color:#9EE243'>CƠ HỘI</button>
+      <button id='togglePt' style='background:red;color:white'>PHẦN THƯỞNG</button>
+      <button id='toggle1mil' style='background:#52EA23;color:black'>1 TRIỆU</button>
+      <button id='toggleTl' style='background:#22BF18;color:#FFC50D'>THÊM LƯỢT</button>
+      <button id='toggleMm' style='background:#10336B;color:white'>MAY MẮN</button>
       <button id='toggle100k' style='background:black;color:yellow'>100k</button>
       <button id='untoggleAll'>Gỡ tất cả</button>
-      <hr>
+      <!-- <hr>
       <span>Thẻ PT</span>
       <button id='randomizePtOnWheel'>Ngẫu nhiên 3 thẻ PT</button>
       <button id='untogglePt1'>Gỡ/Đặt thẻ PT1</button>
       <button id='untogglePt2'>Gỡ/Đặt thẻ PT2</button>
       <button id='untogglePt3'>Gỡ/Đặt thẻ PT3</button>
       <button id='untoggleAllPt'>Gỡ tất cả</button>
-      <span>Vị trí thẻ PT tính theo thứ tự cùng chiều kim đồng hồ, bắt đầu từ ô điểm cao nhất</span>
+      <span>Vị trí thẻ PT tính theo thứ tự cùng chiều kim đồng hồ, bắt đầu từ ô điểm cao nhất</span> -->
       <hr>
       <div id='scoreboard'>
         <div style='margin:0 0 10px 0'>
-          <div class='flexContainer'>
-            <input id='p1Name' placeholder='Tên NC1' style='width: 120px;'>
-            <input type="number" id="p1ScoreInput" style='width: 80px;' placeholder='Điểm' />
+          <div class='playerMain flexContainer'>
+            <input id='p1Name' placeholder='Tên NC1' style='width: 100px;'>
+            <input type="number" id="p1ScoreInput" style='width: 60px;' placeholder='Điểm' />
             <button class='plus' id='p1Plus'>+</button>
             <button class='minus' id='p1Minus'>-</button>
             <button class='double' id='p1OneHalf'>x1.5</button>
             <button class='double' id='p1Double'>x2</button>
             <!-- <button class='half' id='p1Half'>/2</button> -->
             <button class='clear' id='p1Clear'>0</button>
-            <button id='p1Qualify'>LOẠI</button>
           </div>
-          <div class='flexContainerNoWidth'>
-            <button class='togglePlayerCohoi' id='togglePlayer1cohoi'
-              style='background:#E7528B;color:#9EE243'>CH</button>
+          <div class=' flexContainerNoWidth'>
+            <button class='togglePlayerCohoi' id='togglePlayer1cohoi' style='background:#E7528B;color:#9EE243'>CƠ
+              HỘI</button>
             <button class='togglePlayergl12500450300' id='togglePlayer1gl12500450300'
               style='color:#301BBE;background:white'>450 1/2 300</button>
             <button class='togglePlayergl12500350900' id='togglePlayer1gl12500350900'
               style='color:#301BBE;background:white'>350 1/2 900</button>
             <button class='togglePlayerThemluot' id='togglePlayer1themluot'
-              style='background:#22BF18;color:#FFC50D'>TL</button>
-            <button class='togglePlayerMayman' id='togglePlayer1mayman'
-              style='background:#10336B;color:white'>MM</button>
-            <button class='togglePlayer1m' id='togglePlayer11mgl' style='background:#52EA23;color:black'>1M</button>
+              style='background:#22BF18;color:#FFC50D'>THÊM LƯỢT</button>
+            <button class='togglePlayerMayman' id='togglePlayer1mayman' style='background:#10336B;color:white'>MAY
+              MẮN</button>
+            <button class='togglePlayer1m' id='togglePlayer11mgl' style='background:#52EA23;color:black'>1
+              TRIỆU</button>
             <button class='togglePlayerNhandoi' id='togglePlayer1nhandoi'
-              style='background-image:linear-gradient(#E8CF32,#645B35);color:white'>NĐ</button>
+              style='background-image:linear-gradient(#E8CF32,#645B35);color:white'>NHÂN ĐÔI</button>
           </div>
         </div>
         <div style='margin:10px 0'>
-          <div class='flexContainer'>
-            <input id='p2Name' placeholder='Tên NC2' style='width: 120px;'>
-            <input type="number" id="p2ScoreInput" style='width: 80px;' placeholder='Điểm' />
+          <div class='flexContainer playerMain'>
+            <input id='p2Name' placeholder='Tên NC2' style='width: 100px;'>
+            <input type="number" id="p2ScoreInput" style='width: 60px;' placeholder='Điểm' />
             <button class='plus' id='p2Plus'>+</button>
             <button class='minus' id='p2Minus'>-</button>
             <button class='double' id='p2OneHalf'>x1.5</button>
             <button class='double' id='p2Double'>x2</button>
             <!-- <button class='half' id='p2Half'>/2</button> -->
             <button class='clear' id='p2Clear'>0</button>
-            <button id='p2Qualify'>LOẠI</button>
           </div>
-          <div class='flexContainerNoWidth'>
-            <button class='togglePlayerCohoi' id='togglePlayer2cohoi'
-              style='background:#E7528B;color:#9EE243'>CH</button>
+          <div class='flexContainerNoWidth '>
+            <button class='togglePlayerCohoi' id='togglePlayer2cohoi' style='background:#E7528B;color:#9EE243'>CƠ
+              HỘI</button>
             <button class='togglePlayergl12500450300' id='togglePlayer2gl12500450300'
               style='color:#301BBE;background:white'>450 1/2 300</button>
             <button class='togglePlayergl12500350900' id='togglePlayer2gl12500350900'
               style='color:#301BBE;background:white'>350 1/2 900</button>
             <button class='togglePlayerThemluot' id='togglePlayer2themluot'
-              style='background:#22BF18;color:#FFC50D'>TL</button>
-            <button class='togglePlayerMayman' id='togglePlayer2mayman'
-              style='background:#10336B;color:white'>MM</button>
-            <button class='togglePlayer1m' id='togglePlayer21mgl' style='background:#52EA23;color:black'>1M</button>
+              style='background:#22BF18;color:#FFC50D'>THÊM LƯỢT</button>
+            <button class='togglePlayerMayman' id='togglePlayer2mayman' style='background:#10336B;color:white'>MAY
+              MẮN</button>
+            <button class='togglePlayer1m' id='togglePlayer21mgl' style='background:#52EA23;color:black'>1
+              TRIỆU</button>
             <button class='togglePlayerNhandoi' id='togglePlayer2nhandoi'
-              style='background-image:linear-gradient(#E8CF32,#645B35);color:white'>NĐ</button>
+              style='background-image:linear-gradient(#E8CF32,#645B35);color:white'>NHÂN ĐÔI</button>
           </div>
         </div>
         <div style='margin:10px 0'>
-          <div class='flexContainer'>
-            <input id='p3Name' placeholder='Tên NC3' style='width: 120px;'>
-            <input type="number" id="p3ScoreInput" style='width: 80px;' placeholder='Điểm' />
+          <div class='flexContainer playerMain'>
+            <input id='p3Name' placeholder='Tên NC3' style='width: 100px;'>
+            <input type="number" id="p3ScoreInput" style='width: 60px;' placeholder='Điểm' />
             <button class='plus' id='p3Plus'>+</button>
             <button class='minus' id='p3Minus'>-</button>
             <button class='double' id='p3OneHalf'>x1.5</button>
             <button class='double' id='p3Double'>x2</button>
             <!-- <button class='half' id='p3Half'>/2</button> -->
             <button class='clear' id='p3Clear'>0</button>
-            <button id='p3Qualify'>LOẠI</button>
           </div>
-          <div class='flexContainerNoWidth'>
-            <button class='togglePlayerCohoi' id='togglePlayer3cohoi'
-              style='background:#E7528B;color:#9EE243'>CH</button>
+          <div class='flexContainerNoWidth '>
+            <button class='togglePlayerCohoi' id='togglePlayer3cohoi' style='background:#E7528B;color:#9EE243'>CƠ
+              HỘI</button>
             <button class='togglePlayergl12500450300' id='togglePlayer3gl12500450300'
               style='color:#301BBE;background:white'>450 1/2 300</button>
             <button class='togglePlayergl12500350900' id='togglePlayer3gl12500350900'
               style='color:#301BBE;background:white'>350 1/2 900</button>
             <button class='togglePlayerThemluot' id='togglePlayer3themluot'
-              style='background:#22BF18;color:#FFC50D'>TL</button>
-            <button class='togglePlayerMayman' id='togglePlayer3mayman'
-              style='background:#10336B;color:white'>MM</button>
-            <button class='togglePlayer1m' id='togglePlayer31mgl' style='background:#52EA23;color:black'>1M</button>
+              style='background:#22BF18;color:#FFC50D'>THÊM LƯỢT</button>
+            <button class='togglePlayerMayman' id='togglePlayer3mayman' style='background:#10336B;color:white'>MAY
+              MẮN</button>
+            <button class='togglePlayer1m' id='togglePlayer31mgl' style='background:#52EA23;color:black'>1
+              TRIỆU</button>
             <button class='togglePlayerNhandoi' id='togglePlayer3nhandoi'
-              style='background-image:linear-gradient(#E8CF32,#645B35);color:white'>NĐ</button>
+              style='background-image:linear-gradient(#E8CF32,#645B35);color:white'>NHÂN ĐÔI</button>
           </div>
         </div>
         <div style='margin:10px 0'>
-          <span>Két sắt</span>
-          <button id='showKs'>Hiện đồ họa</button>
-          <button id='hideKs'>Ẩn đồ họa</button>
-          <input type="number" id="ksScoreInput" style='width: 100px;' placeholder='Điểm' />
-          <button class='plus' id='ksPlus'>+</button>
-          <button class='clear' id='ksClear'>0</button>
-          <br>
-          <button class='togglePlayerCohoi' id='toggleKscohoi' style='background:#E7528B;color:#9EE243'>CH</button>
-          <button class='togglePlayergl12500450300' id='toggleKsgl12500450300'
-            style='color:#301BBE;background:white'>450 1/2 300</button>
-          <button class='togglePlayergl12500350900' id='toggleKsgl12500350900'
-            style='color:#301BBE;background:white'>350 1/2 900</button>
-          <button class='togglePlayerThemluot' id='toggleKsthemluot'
-            style='background:#22BF18;color:#FFC50D'>TL</button>
-          <button class='togglePlayerMayman' id='toggleKsmayman' style='background:#10336B;color:white'>MM</button>
-          <button class='togglePlayer1m' id='toggleKs1mgl' style='background:#52EA23;color:black'>1M</button>
-          <button class='togglePlayerNhandoi' id='toggleKsnhandoi'
-            style='background-image:linear-gradient(#E8CF32,#645B35);color:white'>NĐ</button>
+          <div class='playerMain'>
+            <span style='text-align: center;'>Két sắt</span>
+            <button id='showKs'>Hiện đồ họa</button>
+            <button id='hideKs'>Ẩn đồ họa</button>
+            <input type="number" id="ksScoreInput" style='width: 60px;' placeholder='Điểm' />
+            <button class='plus' id='ksPlus'>+</button>
+            <button class='clear' id='ksClear'>0</button>
+          </div>
+          <div class='flexContainerNoWidth '>
+            <button class='togglePlayerCohoi' id='toggleKscohoi' style='background:#E7528B;color:#9EE243'>CƠ
+              HỘI</button>
+            <button class='togglePlayergl12500450300' id='toggleKsgl12500450300'
+              style='color:#301BBE;background:white'>450 1/2 300</button>
+            <button class='togglePlayergl12500350900' id='toggleKsgl12500350900'
+              style='color:#301BBE;background:white'>350 1/2 900</button>
+            <button class='togglePlayerThemluot' id='toggleKsthemluot' style='background:#22BF18;color:#FFC50D'>THÊM
+              LƯỢT</button>
+            <button class='togglePlayerMayman' id='toggleKsmayman' style='background:#10336B;color:white'>MAY
+              MẮN</button>
+            <button class='togglePlayer1m' id='toggleKs1mgl' style='background:#52EA23;color:black'>1
+              TRIỆU</button>
+            <button class='togglePlayerNhandoi' id='toggleKsnhandoi'
+              style='background-image:linear-gradient(#E8CF32,#645B35);color:white'>NHÂN ĐÔI</button>
+          </div>
         </div>
-        <button id='showTotal'>Hiện điểm tổng</button>
         <div style='margin:10px 0'>
           <span>Siêu tốc</span>
           <button id='showSt'>Hiện</button>
           <button id='hideSt'>Ẩn</button>
         </div>
-        <div style='margin:10px 0'>
-          <span>Đổi vận</span>
-          <button id='introBigMoney'>Giới thiệu</button>
-        </div>
       </div>
     </div>
     <div style='width:640px;padding:5px;box-sizing:border-box;position:relative;'>
       <span>VĐB</span>
-      <button id='randomizeBonus'>Random</button>
-      <button id='randomizeBonusWith1m'>Random (có 1tr)</button>
-      <button id='showEnvelope'>Hiện phong bì</button>
-      <button id='closeEnvelope'>Đóng phong bì</button>
-      <button id='hideEnvelope'>Ẩn phong bì</button>
-      <div id='bonusBoardR1'
-        style='display:grid;grid-template-columns: repeat(12,1fr);color:white;border:1px solid white'>
+      <button id='randomizeBonus'>Rnd</button>
+      <button id='randomizeBonusWith1m'>Rnd (1tr)</button>
+      <button id='showEnvelope'>Hiện</button>
+      <button id='closeEnvelope'>Đóng</button>
+      <button id='hideEnvelope'>Ẩn</button>
+      <div id='bonusBoard'
+        style='display:grid;grid-template-columns: repeat(12,1fr);grid-template-rows: repeat(2,1fr);color:white;'>
         <button id='revealBonus1'>C</button>
         <button id='revealBonus2'>H</button>
         <button id='revealBonus3'>I</button>
@@ -459,21 +664,6 @@
         <button id='revealBonus10'>**</button>
         <button id='revealBonus11'>K</button>
         <button id='revealBonus12'>Ỳ</button>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-      </div>
-      <div id='bonusBoardR2'
-        style='display:grid;grid-template-columns: repeat(12,1fr);color:white;border:1px solid white'>
         <button id='revealBonus13'>***</button>
         <button id='revealBonus14'>D</button>
         <button id='revealBonus15'>I</button>
@@ -486,27 +676,14 @@
         <button id='revealBonus22'>U</button>
         <button id='revealBonus23'>S</button>
         <button id='revealBonus24'>*****</button>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
       </div>
-      <hr>
-      <span>Phần thưởng</span>
-      <button id='randomizePrize'>Random</button>
-      <button id='hidePrize'>Ẩn phần thưởng</button>
+      <span>PT</span>
+      <button id='randomizePrize'>Rnd</button>
+      <button id='hidePrize'>Ẩn hết thẻ</button>
       <button id='showPrizePanel'>Hiện khung</button>
       <button id='hidePrizePanel'>Ẩn khung</button>
-      <div id='prizeBoardR1'
-        style='display:grid;grid-template-columns: repeat(10,1fr);color:white;border:1px solid white'>
+      <div id='prizeBoard'
+        style='display:grid;grid-template-columns: repeat(10,1fr);grid-template-rows: repeat(2,1fr);color:white;'>
         <button id='revealPrize1'>1</button>
         <button id='revealPrize2'>2</button>
         <button id='revealPrize3'>3</button>
@@ -517,19 +694,6 @@
         <button id='revealPrize8'>8</button>
         <button id='revealPrize9'>9</button>
         <button id='revealPrize10'>10</button>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-      </div>
-      <div id='prizeBoardR2'
-        style='display:grid;grid-template-columns: repeat(10,1fr);color:white;border:1px solid white'>
         <button id='revealPrize11'>11</button>
         <button id='revealPrize12'>12</button>
         <button id='revealPrize13'>13</button>
@@ -540,18 +704,7 @@
         <button id='revealPrize18'>18</button>
         <button id='revealPrize19'>19</button>
         <button id='revealPrize20'>20</button>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
       </div>
-      <hr>
       <span>Bí mật</span>
       <button id='randomizeMystery'>Random</button>
       <div id='mysteryBoard'
@@ -566,34 +719,34 @@
       <button id='introBtn'>Intro</button>
       <button id='hostBtn'>Host</button>
       <button id='breakBtn'>Giải lao</button>
-      <button id='mainTheme'>Kết thúc ch.trình</button>
+      <button id='mainTheme'>Kết thúc chương trình</button>
       <button id="saiBtn">Sai</button>
-      <button id='obmptBed'>Nhạc mở ÔBM/PT</button>
-      <button id='cmts'>Chúc mừng t.sinh</button>
+      <button id='obmptBed'>Nhạc mở ô bí mật/phần thưởng</button>
+      <button id='cmts'>Chúc mừng thí sinh</button>
       <button id='cbgiaima'>Chuẩn bị giải mã</button>
       <button id='giaima5s'>5s giải mã</button>
       <br>
       <span>Ô/thẻ</span>
-      <button id="bmBtn" style='background-image:linear-gradient(90deg, #9F7CD3,#7A47C0);color:black'>BM</button>
+      <button id="bmBtn" style='background-image:linear-gradient(90deg, #9F7CD3,#7A47C0);color:black'>BÍ MẬT</button>
       <!-- <button id="cdBtn">C.đôi</button> -->
-      <button id="chBtn" style='background:#E7528B;color:#9EE243'>CH</button>
+      <button id="chBtn" style='background:#E7528B;color:#9EE243'>CƠ HỘI</button>
       <!-- <button id="ddBtn">Đ.đắc</button> -->
-      <button id="mdBtn">MĐ</button>
-      <button id="mlBtn" style='color:black;background: white;'>ML</button>
+      <button id="mdBtn">MẤT ĐIỂM</button>
+      <button id="mlBtn" style='color:black;background: white;'>MẤT LƯỢT</button>
       <button id='halfBtn' style='color:#301BBE;background:white'>1/2</button>
-      <button id='ndBtn' style='background-image:linear-gradient(#E8CF32,#645B35);color:white'>NĐ</button>
-      <button id="ptBtn" style='background:red;color:white'>PT</button>
-      <button id='stBtn' style='background:#3898FF;color:#FFFF03'>ST</button>
-      <button id='stBedBtn' style='background:#3898FF;color:#FFFF03'>Nhạc ST</button>
-      <button id="tlBtn">TL</button>
-      <button id="mmBtn" style='background:#10336B;color:white'>MM</button>
-      <button id="ksBtn" style='background-image:linear-gradient(gray,lightgray,gray);color:black'>KS</button>
-      <br>
+      <button id='ndBtn' style='background-image:linear-gradient(#E8CF32,#645B35);color:white'>NHÂN ĐÔI</button>
+      <button id="ptBtn" style='background:red;color:white'>PHẦN THƯỞNG</button>
+      <button id='stBtn' style='background:#3898FF;color:#FFFF03'>SIÊU TỐC</button>
+      <button id='stBedBtn' style='background:#3898FF;color:#FFFF03'>NHẠC SIÊU TỐC</button>
+      <button id="tlBtn" style='background:#22BF18;color:#FFC50D'>THÊM LƯỢT</button>
+      <button id="mmBtn" style='background:#10336B;color:white'>MAY MẮN</button>
+      <button id="ksBtn" style='background-image:linear-gradient(gray,lightgray,gray);color:black'>KÉT SẮT</button>
+      <!-- <br>
       <span>VĐB</span>
       <button id="playGALUletters">NGHIA</button>
-      <button id='playOtherLetters'>Chữ khác</button>
+      <button id='playOtherLetters'>3 chữ cái</button>
       <button id="playBonusThink">10s suy nghĩ</button>
-      <button id="playBonus">10s trả lời</button>
+      <button id="playBonus">10s trả lời</button> -->
       <br>
       <button id="stopBtn">Dừng hết tất cả âm thanh</button>
       <hr>
@@ -688,8 +841,7 @@
       }
     })
 
-    let letters = ['A', 'Ă', 'Â', 'B', 'C', 'D', 'Đ', 'E', 'Ê', 'G', 'H', 'I', 'K', 'L', 'M', 'N', 'O', 'Ô', 'Ơ', 'P', 'Q', 'R', 'S', 'T', 'U', 'Ư', 'V', 'X', 'Y', 'DB']
-    let puzzles = [], solvedPuzzles = [], solvedPuzzlesAfterGiaima = [], questions = [], explains = [], rounds = [], letterOccurences = [], puzzleNumber = -1, onetwothree = [1, 2, 3]
+    let letters = ['A', 'Ă', 'Â', 'B', 'C', 'D', 'Đ', 'E', 'Ê', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'Ô', 'Ơ', 'P', 'Q', 'R', 'S', 'T', 'U', 'Ư', 'V', 'W', 'X', 'Y', 'Z'], puzzles = [], solvedPuzzles = [], solvedPuzzlesAfterGiaima = [], questions = [], types = [], explains = [], rounds = [], letterOccurences = [], puzzleNumber = -1, onetwothree = [1, 2, 3]
 
     function shuffle(array) {
       let currentIndex = array.length;
@@ -714,46 +866,15 @@
         const cell = sheet[XLSX.utils.encode_cell({ c: col, r: row })]
         return cell ? cell.v : ''
       }
-      let puzzle = []
-      let solvedPuzzle = []
-      let solvedPuzzleAfterGiaima = []
+      let puzzle = [], solvedPuzzle = [], solvedPuzzleAfterGiaima = [], letterOccurence = []
       for (let r = 0; r < 84; r++) {
         if (r % 4 == 0) {
           rounds.push(getCellValue(sheet, 0, r))
           questions.push(getCellValue(sheet, 0, r + 2))
+          types.push(getCellValue(sheet, 0, r + 3))
           explains.push(getCellValue(sheet, 15, r + 2))
-          letterOccurences.push({
-            'Tổng': getCellValue(sheet, 15, r + 1),
-            'A': getCellValue(sheet, 16, r + 1),
-            'Ă': getCellValue(sheet, 17, r + 1),
-            'Â': getCellValue(sheet, 18, r + 1),
-            'B': getCellValue(sheet, 19, r + 1),
-            'C': getCellValue(sheet, 20, r + 1),
-            'D': getCellValue(sheet, 21, r + 1),
-            'Đ': getCellValue(sheet, 22, r + 1),
-            'E': getCellValue(sheet, 23, r + 1),
-            'Ê': getCellValue(sheet, 24, r + 1),
-            'G': getCellValue(sheet, 25, r + 1),
-            'H': getCellValue(sheet, 26, r + 1),
-            'I': getCellValue(sheet, 27, r + 1),
-            'K': getCellValue(sheet, 28, r + 1),
-            'L': getCellValue(sheet, 29, r + 1),
-            'M': getCellValue(sheet, 30, r + 1),
-            'N': getCellValue(sheet, 31, r + 1),
-            'O': getCellValue(sheet, 32, r + 1),
-            'Ô': getCellValue(sheet, 33, r + 1),
-            'Ơ': getCellValue(sheet, 34, r + 1),
-            'P': getCellValue(sheet, 35, r + 1),
-            'Q': getCellValue(sheet, 36, r + 1),
-            'R': getCellValue(sheet, 37, r + 1),
-            'S': getCellValue(sheet, 38, r + 1),
-            'T': getCellValue(sheet, 39, r + 1),
-            'U': getCellValue(sheet, 40, r + 1),
-            'Ư': getCellValue(sheet, 41, r + 1),
-            'V': getCellValue(sheet, 42, r + 1),
-            'X': getCellValue(sheet, 43, r + 1),
-            'Y': getCellValue(sheet, 44, r + 1),
-          })
+          letterOccurence.push({ 'Tổng': getCellValue(sheet, 15, r + 1) })
+          for (let i = 0; i < letters.length; i++) letterOccurence.push({ [letters[i]]: getCellValue(sheet, 16 + i, r + 1) })
         }
         for (let c = 1; c < 15; c++) {
           if (getCellValue(sheet, c, r).length == 2) {
@@ -811,12 +932,14 @@
           puzzles.push(puzzle)
           solvedPuzzles.push(solvedPuzzle)
           solvedPuzzlesAfterGiaima.push(solvedPuzzleAfterGiaima)
+          letterOccurences.push(letterOccurence)
           puzzle = []
           solvedPuzzle = []
           solvedPuzzleAfterGiaima = []
+          letterOccurence = []
         }
       }
-      console.log(puzzles, solvedPuzzles, solvedPuzzlesAfterGiaima, questions, explains, rounds, letterOccurences)
+      console.log(puzzles, solvedPuzzles, solvedPuzzlesAfterGiaima, questions, explains, rounds, letterOccurences, types)
     })
 
     $('#prevRoundBtn').click(() => {
@@ -842,7 +965,11 @@
           }
           //puzzles[puzzleNumber][i] != '' ? $('#letterBtn' + i).text(puzzles[puzzleNumber][i]) : $('#letterBtn' + i).prop('disabled', true)
         }
+        $('#roundName').text(rounds[puzzleNumber])
+        $('#roundType').text(types[puzzleNumber])
+        $('#category').text(questions[puzzleNumber])
         socket.emit('puzzle', { puzzle: puzzles[puzzleNumber], solvedPuzzle: solvedPuzzles[puzzleNumber], solvedPuzzleAfterGiaima: solvedPuzzlesAfterGiaima[puzzleNumber], question: questions[puzzleNumber], explain: explains[puzzleNumber], letterOccurence: letterOccurences[puzzleNumber], round: rounds[puzzleNumber], puzzleNumber: puzzleNumber })
+        socket.emit('updateServerPlayerStats')
       }
     })
     $('#nextRoundBtn').click(() => {
@@ -868,16 +995,52 @@
           }
           //puzzles[puzzleNumber][i] != '' ? $('#letterBtn' + i).text(puzzles[puzzleNumber][i]) : $('#letterBtn' + i).prop('disabled', true)
         }
+        $('#roundName').text(rounds[puzzleNumber])
+        $('#roundType').text(types[puzzleNumber])
+        $('#category').text(questions[puzzleNumber])
         socket.emit('puzzle', { puzzle: puzzles[puzzleNumber], solvedPuzzle: solvedPuzzles[puzzleNumber], solvedPuzzleAfterGiaima: solvedPuzzlesAfterGiaima[puzzleNumber], question: questions[puzzleNumber], explain: explains[puzzleNumber], letterOccurence: letterOccurences[puzzleNumber], round: rounds[puzzleNumber], puzzleNumber: puzzleNumber })
+        socket.emit('updateServerPlayerStats')
       }
     })
     $('#undoOpenedLettersBtn').click(() => {
       socket.emit('undoOpenedLetters')
     })
     $('#showPuzzle').click(() => {
-      socket.emit('playSound', '../sounds/hienochu.mp3')
-      socket.emit('revealPuzzle')
-      socket.emit('puzzleType', 'normal')
+      switch (types[puzzleNumber]) {
+        case 'T':
+        case 'ĐN':
+        case 'ĐNLH1':
+        case 'ĐNLH2':
+        case 'ĐNLH3':
+          socket.emit('playSound', '../sounds/hienochu.mp3')
+          socket.emit('revealPuzzle')
+          socket.emit('puzzleType', 'normal')
+          break
+        case 'GM':
+          socket.emit('playSound', '../sounds/Mở ô chữ giải mã.mp3')
+          socket.emit('revealPuzzle')
+          socket.emit('puzzleType', 'giaima')
+          break
+        case 'TH':
+          socket.emit('playSound', '../sounds/hienochu.mp3')
+          socket.emit('revealPuzzle')
+          socket.emit('puzzleType', 'tunghoanh')
+          break
+        case 'ĐB':
+          socket.emit('showBonusGraphics', questions[puzzleNumber])
+          socket.emit('playSound', '../sounds/nhacmochucaiGALU.mp3')
+          setTimeout(() => {
+            socket.emit('revealPuzzle')
+          }, 4000)
+          break
+        default:
+          socket.emit('playSound', '../sounds/hienochu.mp3')
+          socket.emit('revealPuzzle')
+          socket.emit('puzzleType', 'normal')
+      }
+      // socket.emit('playSound', '../sounds/hienochu.mp3')
+      // socket.emit('revealPuzzle')
+      // socket.emit('puzzleType', 'normal')
     })
     $('#showCrosswordPuzzle').click(() => {
       socket.emit('revealPuzzle')
@@ -890,6 +1053,37 @@
     })
     $('#showNoSoundPuzzle').click(() => {
       socket.emit('revealPuzzle')
+    })
+    $('#solvePuzzle').click(() => {
+      socket.emit('stopAllSounds')
+      onetwothree.forEach(player => {
+        $('#scoreboard div').css('background-color', 'black')
+      })
+      switch (types[puzzleNumber]) {
+        case 'T':
+        case 'TH':
+          socket.emit('playSound', '../sounds/mainsolve.m4a')
+          socket.emit('solvePuzzle', 'normal')
+          break
+        case 'ĐN':
+        case 'ĐNLH3':
+          socket.emit('playSound', '../sounds/tossupsolve.mp3')
+          socket.emit('solvePuzzle', 'tossup')
+          break
+        case 'ĐNLH1':
+        case 'ĐNLH2':
+          socket.emit('playSound', '../sounds/ttusolve.mp3')
+          socket.emit('solvePuzzle', 'tossup')
+          break
+        case 'GM':
+          socket.emit('playSound', '../sounds/mainsolve.m4a')
+          socket.emit('solvePuzzle', 'giaima')
+          break
+        default:
+          socket.emit('playSound', '../sounds/mainsolve.m4a')
+          socket.emit('solvePuzzle', 'normal')
+      }
+
     })
     $('#solvePuzzleNormal').click(() => {
       socket.emit('stopAllSounds')
@@ -986,10 +1180,10 @@
     })
     socket.on('finalSpinMode', mode => {
       if (mode == 1) {
-        $('#finalSpinMode').text('VQCC: ON')
+        $('#finalSpinMode').text('Bật')
       }
       else {
-        $('#finalSpinMode').text('VQCC: OFF')
+        $('#finalSpinMode').text('Tắt')
       }
     })
 
@@ -1498,18 +1692,42 @@
     $('#hideSt').click(() => {
       socket.emit('hideSt')
     })
-    $('#introBigMoney').click(() => {
-      socket.emit('introBigMoney')
-    })
 
-    $('#p1Qualify').click(() => {
-      socket.emit('setPlayerQualify', 1)
+    $('#setP1Qualify0').click(() => {
+      socket.emit('setPlayerQualify', 1, 0)
     })
-    $('#p2Qualify').click(() => {
-      socket.emit('setPlayerQualify', 2)
+    $('#setP1Qualify1').click(() => {
+      socket.emit('setPlayerQualify', 1, 1)
     })
-    $('#p3Qualify').click(() => {
-      socket.emit('setPlayerQualify', 3)
+    $('#setP1Qualify2').click(() => {
+      socket.emit('setPlayerQualify', 1, 2)
+    })
+    $('#setP1Qualify3').click(() => {
+      socket.emit('setPlayerQualify', 1, 3)
+    })
+    $('#setP2Qualify0').click(() => {
+      socket.emit('setPlayerQualify', 2, 0)
+    })
+    $('#setP2Qualify1').click(() => {
+      socket.emit('setPlayerQualify', 2, 1)
+    })
+    $('#setP2Qualify2').click(() => {
+      socket.emit('setPlayerQualify', 2, 2)
+    })
+    $('#setP2Qualify3').click(() => {
+      socket.emit('setPlayerQualify', 2, 3)
+    })
+    $('#setP3Qualify0').click(() => {
+      socket.emit('setPlayerQualify', 3, 0)
+    })
+    $('#setP3Qualify1').click(() => {
+      socket.emit('setPlayerQualify', 3, 1)
+    })
+    $('#setP3Qualify2').click(() => {
+      socket.emit('setPlayerQualify', 3, 2)
+    })
+    $('#setP3Qualify3').click(() => {
+      socket.emit('setPlayerQualify', 3, 3)
     })
 
     $('#randomizeBonus').click(() => {
@@ -1551,23 +1769,21 @@
     })
     socket.on('bonusPrizes', prizes => {
       bonusPrizes = prizes
+      let letters = ['C', 'H', 'I', 'Ế', 'C', '*', 'N', 'Ó', 'N', '**', 'K', 'Ỳ', '***', 'D', 'I', 'Ệ', 'U', '****', 'B', 'O', 'N', 'U', 'S', '*****']
       for (let i = 0; i < bonusPrizes.length; i++) {
-        $('#bonusBoardR1 div:nth-child(' + (13 + i) + ')').text(bonusPrizes[i])
-        $('#bonusBoardR2 div:nth-child(' + (13 + i) + ')').text(bonusPrizes[i + 12])
+        $('#bonusBoard button:nth-child(' + (i + 1) + ')').text(letters[i] + ': ' + bonusPrizes[i])
       }
     })
     socket.on('bonusPrizesWith1m', prizes => {
       bonusPrizesWith1m = prizes
       for (let i = 0; i < bonusPrizesWith1m.length; i++) {
-        $('#bonusBoardR1 div:nth-child(' + (13 + i) + ')').text(bonusPrizesWith1m[i])
-        $('#bonusBoardR2 div:nth-child(' + (13 + i) + ')').text(bonusPrizesWith1m[i + 12])
+        $('#bonusBoard button:nth-child(' + (i + 1) + ')').text(letters[i] + ': ' + bonusPrizesWith1m[i])
       }
     })
     socket.on('prizePrizes', prizes => {
       prizePrizes = prizes
       for (let i = 0; i < prizePrizes.length; i++) {
-        $('#prizeBoardR1 div:nth-child(' + (11 + i) + ')').text(prizePrizes[i])
-        $('#prizeBoardR2 div:nth-child(' + (11 + i) + ')').text(prizePrizes[i + 10])
+        $('#prizeBoard button:nth-child(' + (i + 1) + ')').text((i + 1) + ': ' + prizePrizes[i])
       }
     })
     socket.on('mysteryPrizes', prizes => {
@@ -1828,6 +2044,120 @@
     })
     $('#untoggleAllPt').click(() => {
       socket.emit('untogglePt', 'all')
+    })
+
+    let statMap = new Map([
+      ['spins', 2],
+      ['mdTimes', 3],
+      ['mlTimes', 4],
+      ['correctTimes', 5],
+      ['wrongTimes', 6]
+    ])
+    socket.on('updateClientPlayerStats', (player, stat, puzzleNumber, statValue) => {
+      $('table tr:nth-child(' + statMap.get(stat) + ') td:nth-child(' + (player + 1) + ') span').text(statValue)
+    })
+    $('#addSpinsP1').click(() => {
+      socket.emit('updateServerPlayerStats', 1, 'add', 'spins')
+    })
+    $('#addSpinsP2').click(() => {
+      socket.emit('updateServerPlayerStats', 2, 'add', 'spins')
+    })
+    $('#addSpinsP3').click(() => {
+      socket.emit('updateServerPlayerStats', 3, 'add', 'spins')
+    })
+    $('#addMdTimesP1').click(() => {
+      socket.emit('updateServerPlayerStats', 1, 'add', 'mdTimes')
+    })
+    $('#addMdTimesP2').click(() => {
+      socket.emit('updateServerPlayerStats', 2, 'add', 'mdTimes')
+    })
+    $('#addMdTimesP3').click(() => {
+      socket.emit('updateServerPlayerStats', 3, 'add', 'mdTimes')
+    })
+    $('#addMlTimesP1').click(() => {
+      socket.emit('updateServerPlayerStats', 1, 'add', 'mlTimes')
+    })
+    $('#addMlTimesP2').click(() => {
+      socket.emit('updateServerPlayerStats', 2, 'add', 'mlTimes')
+    })
+    $('#addMlTimesP3').click(() => {
+      socket.emit('updateServerPlayerStats', 3, 'add', 'mlTimes')
+    })
+    $('#addCorrectTimesP1').click(() => {
+      socket.emit('updateServerPlayerStats', 1, 'add', 'correctTimes')
+    })
+    $('#addCorrectTimesP2').click(() => {
+      socket.emit('updateServerPlayerStats', 2, 'add', 'correctTimes')
+    })
+    $('#addCorrectTimesP3').click(() => {
+      socket.emit('updateServerPlayerStats', 3, 'add', 'correctTimes')
+    })
+    $('#addWrongTimesP1').click(() => {
+      socket.emit('updateServerPlayerStats', 1, 'add', 'wrongTimes')
+    })
+    $('#addWrongTimesP2').click(() => {
+      socket.emit('updateServerPlayerStats', 2, 'add', 'wrongTimes')
+    })
+    $('#addWrongTimesP3').click(() => {
+      socket.emit('updateServerPlayerStats', 3, 'add', 'wrongTimes')
+    })
+    $('#subSpinsP1').click(() => {
+      socket.emit('updateServerPlayerStats', 1, 'sub', 'spins')
+    })
+    $('#subSpinsP2').click(() => {
+      socket.emit('updateServerPlayerStats', 2, 'sub', 'spins')
+    })
+    $('#subSpinsP3').click(() => {
+      socket.emit('updateServerPlayerStats', 3, 'sub', 'spins')
+    })
+    $('#subMdTimesP1').click(() => {
+      socket.emit('updateServerPlayerStats', 1, 'sub', 'mdTimes')
+    })
+    $('#subMdTimesP2').click(() => {
+      socket.emit('updateServerPlayerStats', 2, 'sub', 'mdTimes')
+    })
+    $('#subMdTimesP3').click(() => {
+      socket.emit('updateServerPlayerStats', 3, 'sub', 'mdTimes')
+    })
+    $('#subMlTimesP1').click(() => {
+      socket.emit('updateServerPlayerStats', 1, 'sub', 'mlTimes')
+    })
+    $('#subMlTimesP2').click(() => {
+      socket.emit('updateServerPlayerStats', 2, 'sub', 'mlTimes')
+    })
+    $('#subMlTimesP3').click(() => {
+      socket.emit('updateServerPlayerStats', 3, 'sub', 'mlTimes')
+    })
+    $('#subCorrectTimesP1').click(() => {
+      socket.emit('updateServerPlayerStats', 1, 'sub', 'correctTimes')
+    })
+    $('#subCorrectTimesP2').click(() => {
+      socket.emit('updateServerPlayerStats', 2, 'sub', 'correctTimes')
+    })
+    $('#subCorrectTimesP3').click(() => {
+      socket.emit('updateServerPlayerStats', 3, 'sub', 'correctTimes')
+    })
+    $('#subWrongTimesP1').click(() => {
+      socket.emit('updateServerPlayerStats', 1, 'sub', 'wrongTimes')
+    })
+    $('#subWrongTimesP2').click(() => {
+      socket.emit('updateServerPlayerStats', 2, 'sub', 'wrongTimes')
+    })
+    $('#subWrongTimesP3').click(() => {
+      socket.emit('updateServerPlayerStats', 3, 'sub', 'wrongTimes')
+    })
+
+    $('#showThisRoundStats').click(() => {
+      socket.emit('updateServerPlayerStats')
+    })
+    $('#showTotalStats').click(() => {
+      socket.emit('updateServerPlayerStats', 'total')
+    })
+    $('#resetThisRoundStats').click(() => {
+      socket.emit('resetServerPlayerStats')
+    })
+    $('#resetTotalStats').click(() => {
+      socket.emit('resetServerTotalStats')
     })
   </script>
 </body>

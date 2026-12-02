@@ -126,7 +126,7 @@
       $(this).prop('disabled', true)
     })
     $('#spin').click(() => {
-      socket.emit('spin', 2)
+      socket.emit('spinWheel', 2)
       socket.emit('lockSpinButton', 2)
       $('#spin').prop('disabled', true)
     })

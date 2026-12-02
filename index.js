@@ -7,6 +7,7 @@ const {Server}=require('socket.io')
 const io=new Server(server)
 server.listen(3000)
 const { join } = require('node:path');
+const fs = require('node:fs');
 
 // Password protection - controller sets these
 let pagePasswords = {
@@ -54,6 +55,15 @@ app.get(/^\/pages\/(p1|p2|p3)\.html$/, (req, res) => {
 app.use(express.static('public'))
 console.log('http://localhost:3000/pages/controller.html')
 
+
+fs.readFile('./data.txt', 'utf8', (err, data) => {
+  if (err) {
+    console.error(err);
+    return;
+  }
+  console.log(data);
+});
+
 let puzzle=[],solvedPuzzle=[],solvedPuzzleAfterGiaima=[],puzzleState=[],buzzed=[]
 let question=''
 let puzzleMode=1
@@ -74,19 +84,20 @@ let bigMoneyPrizeIndex=0
 let ptCoordinates=[[102,512,30],[292,657,75],[372,669,90],[596,576,135],[645,514,150],[688,354,180],[646,197,210],[374,38,270],[214,80,300],[102,197,330]]
 let ptState=[0,0,0]
 
-let wedgesStatus=new Map()
-wedgesStatus.set('obm700', false)
-wedgesStatus.set('obm300', false)
-wedgesStatus.set('gl12500450300', false)
-wedgesStatus.set('gl12500350900', false)
-wedgesStatus.set('nhandoi', false)
-wedgesStatus.set('cohoi', false)
-wedgesStatus.set('phanthuong', false)
-wedgesStatus.set('gl1m', false)
-wedgesStatus.set('themluot', false)
-wedgesStatus.set('mayman', false)
-wedgesStatus.set('bigMoney', false)
-wedgesStatus.set('gl100k', false)
+let wedgesStatus=new Map([
+  ['obm700', false],
+  ['obm300', false],
+  ['gl12500450300', false],
+  ['gl12500350900', false],
+  ['nhandoi', false],
+  ['cohoi', false],
+  ['phanthuong', false],
+  ['gl1m', false],
+  ['themluot', false],
+  ['mayman', false],
+  ['bigMoney', false],
+  ['gl100k', false]
+])
 
 function shuffleArray(array) {
   for (var i = array.length - 1; i > 0; i--) {
@@ -101,7 +112,32 @@ let score={
   p1:{
     name:'',
     score:0,
-    eachRoundScore:[0,0,0,0,0,0,0,0,0,0,0,0],
+    eachRoundScore:[0,0,0,0,0,0,0,0,0,0,0],
+    stats:{
+      spins:[0,0,0,0,0,0,0,0,0,0,0],
+      mdTimes:[0,0,0,0,0,0,0,0,0,0,0],
+      mlTimes:[0,0,0,0,0,0,0,0,0,0,0],
+      correctTimes:[0,0,0,0,0,0,0,0,0,0,0],
+      wrongTimes:[0,0,0,0,0,0,0,0,0,0,0]
+    },
+    get totalScore(){
+      return this.eachRoundScore.reduce((sum,roundScore)=>sum+roundScore,0)
+    },
+    get totalSpins(){
+      return this.stats.spins.reduce((sum,roundSpins)=>sum+roundSpins,0)
+    },
+    get totalMdTimes(){
+      return this.stats.mdTimes.reduce((sum,roundMdTimes)=>sum+roundMdTimes,0)
+    },
+    get totalMlTimes(){
+      return this.stats.mlTimes.reduce((sum,roundMlTimes)=>sum+roundMlTimes,0)
+    },
+    get totalCorrectTimes(){
+      return this.stats.correctTimes.reduce((sum,roundCorrectTimes)=>sum+roundCorrectTimes,0)
+    },
+    get totalWrongTimes(){
+      return this.stats.wrongTimes.reduce((sum,roundWrongTimes)=>sum+roundWrongTimes,0)
+    },
     wedges:{
       'themluot': false,
       'cohoi': false,
@@ -117,7 +153,32 @@ let score={
   p2:{
     name:'',
     score:0,
-    eachRoundScore:[0,0,0,0,0,0,0,0,0,0,0,0],
+    eachRoundScore:[0,0,0,0,0,0,0,0,0,0,0],
+    stats:{
+      spins:[0,0,0,0,0,0,0,0,0,0,0],
+      mdTimes:[0,0,0,0,0,0,0,0,0,0,0],
+      mlTimes:[0,0,0,0,0,0,0,0,0,0,0],
+      correctTimes:[0,0,0,0,0,0,0,0,0,0,0],
+      wrongTimes:[0,0,0,0,0,0,0,0,0,0,0]
+    },
+    get totalScore(){
+      return this.eachRoundScore.reduce((sum,roundScore)=>sum+roundScore,0)
+    },
+    get totalSpins(){
+      return this.stats.spins.reduce((sum,roundSpins)=>sum+roundSpins,0)
+    },
+    get totalMdTimes(){
+      return this.stats.mdTimes.reduce((sum,roundMdTimes)=>sum+roundMdTimes,0)
+    },
+    get totalMlTimes(){
+      return this.stats.mlTimes.reduce((sum,roundMlTimes)=>sum+roundMlTimes,0)
+    },
+    get totalCorrectTimes(){
+      return this.stats.correctTimes.reduce((sum,roundCorrectTimes)=>sum+roundCorrectTimes,0)
+    },
+    get totalWrongTimes(){
+      return this.stats.wrongTimes.reduce((sum,roundWrongTimes)=>sum+roundWrongTimes,0)
+    },
     wedges:{
       'themluot': false,
       'cohoi': false,
@@ -133,7 +194,32 @@ let score={
   p3:{
     name:'',
     score:0,
-    eachRoundScore:[0,0,0,0,0,0,0,0,0,0,0,0],
+    eachRoundScore:[0,0,0,0,0,0,0,0,0,0,0],
+    stats:{
+      spins:[0,0,0,0,0,0,0,0,0,0,0],
+      mdTimes:[0,0,0,0,0,0,0,0,0,0,0],
+      mlTimes:[0,0,0,0,0,0,0,0,0,0,0],
+      correctTimes:[0,0,0,0,0,0,0,0,0,0,0],
+      wrongTimes:[0,0,0,0,0,0,0,0,0,0,0]
+    },
+    get totalScore(){
+      return this.eachRoundScore.reduce((sum,roundScore)=>sum+roundScore,0)
+    },
+    get totalSpins(){
+      return this.stats.spins.reduce((sum,roundSpins)=>sum+roundSpins,0)
+    },
+    get totalMdTimes(){
+      return this.stats.mdTimes.reduce((sum,roundMdTimes)=>sum+roundMdTimes,0)
+    },
+    get totalMlTimes(){
+      return this.stats.mlTimes.reduce((sum,roundMlTimes)=>sum+roundMlTimes,0)
+    },
+    get totalCorrectTimes(){
+      return this.stats.correctTimes.reduce((sum,roundCorrectTimes)=>sum+roundCorrectTimes,0)
+    },
+    get totalWrongTimes(){
+      return this.stats.wrongTimes.reduce((sum,roundWrongTimes)=>sum+roundWrongTimes,0)
+    },
     wedges:{
       'themluot': false,
       'cohoi': false,
@@ -225,6 +311,7 @@ io.on('connection',(socket)=>{
     puzzleNumber=data.puzzleNumber
     solvedPuzzle=data.solvedPuzzle
     solvedPuzzleAfterGiaima=data.solvedPuzzleAfterGiaima
+    console.log(puzzleNumber)
     for(let i=0;i<56;i++){
       if(puzzle[i]=='') puzzleState[i]=0
       else if(puzzle[i]=='?'||puzzle[i]=='-'||puzzle[i]=='!'||puzzle[i]=='.'||puzzle[i]==','||puzzle[i]=="&"||puzzle[i]=='/') puzzleState[i]=3
@@ -335,7 +422,7 @@ io.on('connection',(socket)=>{
   socket.on('individualLetter',(letter)=>{
     let idxToOpen=[]
     for(let i=0;i<56;i++){
-      if(letter=='DB'){
+      if(letter=='NGHIA'){
         let bonusLetters=['N','G','H','I','A']
         bonusLetters.forEach(bonusLetter=>{
           if((puzzle[i]==bonusLetter&&puzzleState[i]==1)||(puzzle[i]==bonusLetter&&puzzleState[i]==2)){
@@ -599,7 +686,10 @@ io.on('connection',(socket)=>{
     const maxFloored = Math.floor(max);
     return Math.floor(Math.random() * (maxFloored - minCeiled) + minCeiled);
   }
-  socket.on('spinWheel',()=>{
+  socket.on('spinWheel',(player)=>{
+    score[`p${player}`].stats.spins[puzzleNumber]++
+    io.emit('updateClientPlayerStats',player,'spins',puzzleNumber,score[`p${player}`].stats.spins[puzzleNumber])
+    console.log('spinWheel', player, score[`p${player}`].stats.spins[puzzleNumber])
     currentRotation += getRandomInt(1440, 1800)
     bigMoneyPrizeIndex = getRandomInt(0, bigMoneyPrizes.length)
     io.emit('changeBigMoneyPrize', bigMoneyPrizes[bigMoneyPrizeIndex])
@@ -737,31 +827,19 @@ io.on('connection',(socket)=>{
   socket.on('hideSt', () => {
     io.emit('hideSt')
   })
-  socket.on('introBigMoney', () => {
-    let i=0
-    const interval = setInterval(() => {
-      if (i >= bigMoneyPrizes.length) {
-        clearInterval(interval)
-      } else {
-        io.emit('changeBigMoneyPrize', bigMoneyPrizes[i])
-        i++
-      }
-    }, 1000)
-  })
-  socket.on('setPlayerQualify', (player) => {
+  socket.on('setPlayerQualify', (player,numOfQualify) => {
     if(player==1){
-      score.p1.qualify=!score.p1.qualify
+      score.p1.qualify=numOfQualify
       io.emit('setPlayerQualify', player, score.p1.qualify)
     }
     else if(player==2){
-      score.p2.qualify=!score.p2.qualify
+      score.p2.qualify=numOfQualify
       io.emit('setPlayerQualify', player, score.p2.qualify)
     }
     else if(player==3){
-      score.p3.qualify=!score.p3.qualify
+      score.p3.qualify=numOfQualify
       io.emit('setPlayerQualify', player, score.p3.qualify)
     }
-    console.log(score.p1.qualify, score.p2.qualify, score.p3.qualify)
   })
   socket.on('unlockSpin', (player) => {
     io.emit('unlockSpin', player)
@@ -879,5 +957,214 @@ io.on('connection',(socket)=>{
     else if(ptState[num]==1) ptState[num]=0
     else ptState[num]=1
     io.emit('untogglePt',num,ptState[num])
+  })
+  socket.on('updateServerPlayerStats',(player,operation,stat)=>{
+    if(player==1){
+      if(operation=='add'){
+        if(stat=='spins'){
+          score.p1.stats.spins[puzzleNumber]++
+          io.emit('updateClientPlayerStats',1,'spins',puzzleNumber,score.p1.stats.spins[puzzleNumber])
+        }
+        if(stat=='mdTimes'){
+          score.p1.stats.mdTimes[puzzleNumber]++
+          io.emit('updateClientPlayerStats',1,'mdTimes',puzzleNumber,score.p1.stats.mdTimes[puzzleNumber])
+        } 
+        else if(stat=='mlTimes') {
+          score.p1.stats.mlTimes[puzzleNumber]++
+          io.emit('updateClientPlayerStats',1,'mlTimes',puzzleNumber,score.p1.stats.mlTimes[puzzleNumber])
+        }
+        else if(stat=='correctTimes'){
+          score.p1.stats.correctTimes[puzzleNumber]++
+          io.emit('updateClientPlayerStats',1,'correctTimes',puzzleNumber,score.p1.stats.correctTimes[puzzleNumber])
+        }
+        else if(stat=='wrongTimes') {
+          score.p1.stats.wrongTimes[puzzleNumber]++
+          io.emit('updateClientPlayerStats',1,'wrongTimes',puzzleNumber,score.p1.stats.wrongTimes[puzzleNumber])
+        }
+      }
+      else if(operation=='sub'){
+        if(stat=='spins'){
+          score.p1.stats.spins[puzzleNumber]--
+          io.emit('updateClientPlayerStats',1,'spins',puzzleNumber,score.p1.stats.spins[puzzleNumber])
+        }
+        if(stat=='mdTimes'){
+          score.p1.stats.mdTimes[puzzleNumber]--
+          io.emit('updateClientPlayerStats',1,'mdTimes',puzzleNumber,score.p1.stats.mdTimes[puzzleNumber])        
+        }
+        else if(stat=='mlTimes') {
+          score.p1.stats.mlTimes[puzzleNumber]--
+          io.emit('updateClientPlayerStats',1,'mlTimes',puzzleNumber,score.p1.stats.mlTimes[puzzleNumber])
+        }
+        else if(stat=='correctTimes') {
+          score.p1.stats.correctTimes[puzzleNumber]--
+          io.emit('updateClientPlayerStats',1,'correctTimes',puzzleNumber,score.p1.stats.correctTimes[puzzleNumber])
+        }
+        else if(stat=='wrongTimes') {
+          score.p1.stats.wrongTimes[puzzleNumber]--
+          io.emit('updateClientPlayerStats',1,'wrongTimes',puzzleNumber,score.p1.stats.wrongTimes[puzzleNumber])
+        }
+      }
+    }
+    else if(player==2){
+      if(operation=='add'){
+        if(stat=='spins'){
+          score.p1.stats.spins[puzzleNumber]++
+          io.emit('updateClientPlayerStats',1,'spins',puzzleNumber,score.p1.stats.spins[puzzleNumber])
+        }
+        if(stat=='mdTimes'){
+          score.p2.stats.mdTimes[puzzleNumber]++
+          io.emit('updateClientPlayerStats',2,'mdTimes',puzzleNumber,score.p2.stats.mdTimes[puzzleNumber])
+        } 
+        else if(stat=='mlTimes') {
+          score.p2.stats.mlTimes[puzzleNumber]++
+          io.emit('updateClientPlayerStats',2,'mlTimes',puzzleNumber,score.p2.stats.mlTimes[puzzleNumber])
+        }
+        else if(stat=='correctTimes'){
+          score.p2.stats.correctTimes[puzzleNumber]++
+          io.emit('updateClientPlayerStats',2,'correctTimes',puzzleNumber,score.p2.stats.correctTimes[puzzleNumber])
+        }
+        else if(stat=='wrongTimes') {
+          score.p2.stats.wrongTimes[puzzleNumber]++
+          io.emit('updateClientPlayerStats',2,'wrongTimes',puzzleNumber,score.p2.stats.wrongTimes[puzzleNumber])
+        }
+      }
+      else if(operation=='sub'){
+        if(stat=='spins'){
+          score.p2.stats.spins[puzzleNumber]--
+          io.emit('updateClientPlayerStats',2,'spins',puzzleNumber,score.p2.stats.spins[puzzleNumber])
+        }
+        if(stat=='mdTimes'){
+          score.p2.stats.mdTimes[puzzleNumber]--
+          io.emit('updateClientPlayerStats',2,'mdTimes',puzzleNumber,score.p2.stats.mdTimes[puzzleNumber])        
+        }
+        else if(stat=='mlTimes') {
+          score.p2.stats.mlTimes[puzzleNumber]--
+          io.emit('updateClientPlayerStats',2,'mlTimes',puzzleNumber,score.p2.stats.mlTimes[puzzleNumber])
+        }
+        else if(stat=='correctTimes') {
+          score.p2.stats.correctTimes[puzzleNumber]--
+          io.emit('updateClientPlayerStats',2,'correctTimes',puzzleNumber,score.p2.stats.correctTimes[puzzleNumber])
+        }
+        else if(stat=='wrongTimes') {
+          score.p2.stats.wrongTimes[puzzleNumber]--
+          io.emit('updateClientPlayerStats',2,'wrongTimes',puzzleNumber,score.p2.stats.wrongTimes[puzzleNumber])
+        }
+      }
+    }
+    if(player==3){
+      if(operation=='add'){
+        if(stat=='spins'){
+          score.p1.stats.spins[puzzleNumber]++
+          io.emit('updateClientPlayerStats',1,'spins',puzzleNumber,score.p1.stats.spins[puzzleNumber])
+        }
+        if(stat=='mdTimes'){
+          score.p3.stats.mdTimes[puzzleNumber]++
+          io.emit('updateClientPlayerStats',3,'mdTimes',puzzleNumber,score.p3.stats.mdTimes[puzzleNumber])
+        } 
+        else if(stat=='mlTimes') {
+          score.p3.stats.mlTimes[puzzleNumber]++
+          io.emit('updateClientPlayerStats',3,'mlTimes',puzzleNumber,score.p3.stats.mlTimes[puzzleNumber])
+        }
+        else if(stat=='correctTimes'){
+          score.p3.stats.correctTimes[puzzleNumber]++
+          io.emit('updateClientPlayerStats',3,'correctTimes',puzzleNumber,score.p3.stats.correctTimes[puzzleNumber])
+        }
+        else if(stat=='wrongTimes') {
+          score.p3.stats.wrongTimes[puzzleNumber]++
+          io.emit('updateClientPlayerStats',3,'wrongTimes',puzzleNumber,score.p3.stats.wrongTimes[puzzleNumber])
+        }
+      }
+      else if(operation=='sub'){
+        if(stat=='spins'){
+          score.p3.stats.spins[puzzleNumber]--
+          io.emit('updateClientPlayerStats',3,'spins',puzzleNumber,score.p3.stats.spins[puzzleNumber])
+        }
+        if(stat=='mdTimes'){
+          score.p3.stats.mdTimes[puzzleNumber]--
+          io.emit('updateClientPlayerStats',3,'mdTimes',puzzleNumber,score.p3.stats.mdTimes[puzzleNumber])        
+        }
+        else if(stat=='mlTimes') {
+          score.p3.stats.mlTimes[puzzleNumber]--
+          io.emit('updateClientPlayerStats',3,'mlTimes',puzzleNumber,score.p3.stats.mlTimes[puzzleNumber])
+        }
+        else if(stat=='correctTimes') {
+          score.p3.stats.correctTimes[puzzleNumber]--
+          io.emit('updateClientPlayerStats',3,'correctTimes',puzzleNumber,score.p3.stats.correctTimes[puzzleNumber])
+        }
+        else if(stat=='wrongTimes') {
+          score.p3.stats.wrongTimes[puzzleNumber]--
+          io.emit('updateClientPlayerStats',3,'wrongTimes',puzzleNumber,score.p3.stats.wrongTimes[puzzleNumber])
+        }
+      }
+    }
+    else if(player=='total'){
+      io.emit('updateClientPlayerStats',1,'spins',puzzleNumber,score.p1.totalSpins)
+      io.emit('updateClientPlayerStats',1,'mdTimes',puzzleNumber,score.p1.totalMdTimes)        
+      io.emit('updateClientPlayerStats',1,'mlTimes',puzzleNumber,score.p1.totalMlTimes)
+      io.emit('updateClientPlayerStats',1,'correctTimes',puzzleNumber,score.p1.totalCorrectTimes)
+      io.emit('updateClientPlayerStats',1,'wrongTimes',puzzleNumber,score.p1.totalWrongTimes)
+      io.emit('updateClientPlayerStats',2,'spins',puzzleNumber,score.p2.totalSpins)
+      io.emit('updateClientPlayerStats',2,'mdTimes',puzzleNumber,score.p2.totalMdTimes)        
+      io.emit('updateClientPlayerStats',2,'mdTimes',puzzleNumber,score.p2.totalMdTimes)        
+      io.emit('updateClientPlayerStats',2,'mlTimes',puzzleNumber,score.p2.totalMlTimes)
+      io.emit('updateClientPlayerStats',2,'correctTimes',puzzleNumber,score.p2.totalCorrectTimes)
+      io.emit('updateClientPlayerStats',2,'wrongTimes',puzzleNumber,score.p2.totalWrongTimes)
+      io.emit('updateClientPlayerStats',3,'spins',puzzleNumber,score.p3.totalSpins)
+      io.emit('updateClientPlayerStats',3,'mdTimes',puzzleNumber,score.p3.totalMdTimes)        
+      io.emit('updateClientPlayerStats',3,'mlTimes',puzzleNumber,score.p3.totalMlTimes)
+      io.emit('updateClientPlayerStats',3,'correctTimes',puzzleNumber,score.p3.totalCorrectTimes)
+      io.emit('updateClientPlayerStats',3,'wrongTimes',puzzleNumber,score.p3.totalWrongTimes)
+    }
+    else{
+      io.emit('updateClientPlayerStats',1,'spins',puzzleNumber,score.p1.stats.spins[puzzleNumber])
+      io.emit('updateClientPlayerStats',1,'mdTimes',puzzleNumber,score.p1.stats.mdTimes[puzzleNumber])        
+      io.emit('updateClientPlayerStats',1,'mlTimes',puzzleNumber,score.p1.stats.mlTimes[puzzleNumber])
+      io.emit('updateClientPlayerStats',1,'correctTimes',puzzleNumber,score.p1.stats.correctTimes[puzzleNumber])
+      io.emit('updateClientPlayerStats',1,'wrongTimes',puzzleNumber,score.p1.stats.wrongTimes[puzzleNumber])
+      io.emit('updateClientPlayerStats',2,'spins',puzzleNumber,score.p2.stats.spins[puzzleNumber])
+      io.emit('updateClientPlayerStats',2,'mdTimes',puzzleNumber,score.p2.stats.mdTimes[puzzleNumber])        
+      io.emit('updateClientPlayerStats',2,'mlTimes',puzzleNumber,score.p2.stats.mlTimes[puzzleNumber])
+      io.emit('updateClientPlayerStats',2,'correctTimes',puzzleNumber,score.p2.stats.correctTimes[puzzleNumber])
+      io.emit('updateClientPlayerStats',2,'wrongTimes',puzzleNumber,score.p2.stats.wrongTimes[puzzleNumber])
+      io.emit('updateClientPlayerStats',3,'spins',puzzleNumber,score.p3.stats.spins[puzzleNumber])
+      io.emit('updateClientPlayerStats',3,'mdTimes',puzzleNumber,score.p3.stats.mdTimes[puzzleNumber])        
+      io.emit('updateClientPlayerStats',3,'mlTimes',puzzleNumber,score.p3.stats.mlTimes[puzzleNumber])
+      io.emit('updateClientPlayerStats',3,'correctTimes',puzzleNumber,score.p3.stats.correctTimes[puzzleNumber])
+      io.emit('updateClientPlayerStats',3,'wrongTimes',puzzleNumber,score.p3.stats.wrongTimes[puzzleNumber])
+    }
+  })
+  socket.on('resetServerTotalStats',()=>{
+    for(let i=0;i<=11;i++){
+      score.p1.stats.spins[i]=0
+      score.p1.stats.mdTimes[i]=0
+      score.p1.stats.mlTimes[i]=0
+      score.p1.stats.correctTimes[i]=0
+      score.p1.stats.wrongTimes[i]=0
+      score.p2.stats.spins[i]=0
+      score.p2.stats.mdTimes[i]=0
+      score.p2.stats.mlTimes[i]=0
+      score.p2.stats.correctTimes[i]=0
+      score.p2.stats.wrongTimes[i]=0
+      score.p3.stats.spins[i]=0
+      score.p3.stats.mdTimes[i]=0
+      score.p3.stats.mlTimes[i]=0
+      score.p3.stats.correctTimes[i]=0
+      score.p3.stats.wrongTimes[i]=0
+    }
+    io.emit('updateClientPlayerStats',1,'spins',puzzleNumber,score.p1.stats.spins[puzzleNumber])
+    io.emit('updateClientPlayerStats',1,'mdTimes',puzzleNumber,score.p1.stats.mdTimes[puzzleNumber])        
+    io.emit('updateClientPlayerStats',1,'mlTimes',puzzleNumber,score.p1.stats.mlTimes[puzzleNumber])
+    io.emit('updateClientPlayerStats',1,'correctTimes',puzzleNumber,score.p1.stats.correctTimes[puzzleNumber])
+    io.emit('updateClientPlayerStats',1,'wrongTimes',puzzleNumber,score.p1.stats.wrongTimes[puzzleNumber])
+    io.emit('updateClientPlayerStats',2,'spins',puzzleNumber,score.p2.stats.spins[puzzleNumber])
+    io.emit('updateClientPlayerStats',2,'mdTimes',puzzleNumber,score.p2.stats.mdTimes[puzzleNumber])        
+    io.emit('updateClientPlayerStats',2,'mlTimes',puzzleNumber,score.p2.stats.mlTimes[puzzleNumber])
+    io.emit('updateClientPlayerStats',2,'correctTimes',puzzleNumber,score.p2.stats.correctTimes[puzzleNumber])
+    io.emit('updateClientPlayerStats',2,'wrongTimes',puzzleNumber,score.p2.stats.wrongTimes[puzzleNumber])
+    io.emit('updateClientPlayerStats',3,'spins',puzzleNumber,score.p3.stats.spins[puzzleNumber])
+    io.emit('updateClientPlayerStats',3,'mdTimes',puzzleNumber,score.p3.stats.mdTimes[puzzleNumber])        
+    io.emit('updateClientPlayerStats',3,'mlTimes',puzzleNumber,score.p3.stats.mlTimes[puzzleNumber])
+    io.emit('updateClientPlayerStats',3,'correctTimes',puzzleNumber,score.p3.stats.correctTimes[puzzleNumber])
+    io.emit('updateClientPlayerStats',3,'wrongTimes',puzzleNumber,score.p3.stats.wrongTimes[puzzleNumber])
   })
 })

@@ -308,95 +308,41 @@
       </div>
     </div>
     <div id='guessedLetters'
-      style='display:grid;grid-template-columns: repeat(15, 1fr);grid-template-rows: repeat(2, 1fr);padding-top:10px'>
+      style='display:grid;grid-template-columns: repeat(17, 1fr);grid-template-rows: repeat(2, 1fr);padding-top:10px'>
       <div id='totalLetters' style='color:white'>Σ:</div>
-      <button class='guessedLetters'>A:
-        <div class='letters'></div>
-      </button>
-      <button class='guessedLetters'>Ă:
-        <div class='letters'></div>
-      </button>
-      <button class='guessedLetters'>Â:
-        <div class='letters'></div>
-      </button>
-      <button class='guessedLetters'>B:
-        <div class='letters'></div>
-      </button>
-      <button class='guessedLetters'>C:
-        <div class='letters'></div>
-      </button>
-      <button class='guessedLetters'>D:
-        <div class='letters'></div>
-      </button>
-      <button class='guessedLetters'>Đ:
-        <div class='letters'></div>
-      </button>
-      <button class='guessedLetters'>E:
-        <div class='letters'></div>
-      </button>
-      <button class='guessedLetters'>Ê:
-        <div class='letters'></div>
-      </button>
-      <button class='guessedLetters'>G:
-        <div class='letters'></div>
-      </button>
-      <button class='guessedLetters'>H:
-        <div class='letters'></div>
-      </button>
-      <button class='guessedLetters'>I:
-        <div class='letters'></div>
-      </button>
-      <button class='guessedLetters'>K:
-        <div class='letters'></div>
-      </button>
-      <button class='guessedLetters'>L:
-        <div class='letters'></div>
-      </button>
-      <button class='guessedLetters'>M:
-        <div class='letters'></div>
-      </button>
-      <button class='guessedLetters'>N:
-        <div class='letters'></div>
-      </button>
-      <button class='guessedLetters'>O:
-        <div class='letters'></div>
-      </button>
-      <button class='guessedLetters'>Ô:
-        <div class='letters'></div>
-      </button>
-      <button class='guessedLetters'>Ơ:
-        <div class='letters'></div>
-      </button>
-      <button class='guessedLetters'>P:
-        <div class='letters'></div>
-      </button>
-      <button class='guessedLetters'>Q:
-        <div class='letters'></div>
-      </button>
-      <button class='guessedLetters'>R:
-        <div class='letters'></div>
-      </button>
-      <button class='guessedLetters'>S:
-        <div class='letters'></div>
-      </button>
-      <button class='guessedLetters'>T:
-        <div class='letters'></div>
-      </button>
-      <button class='guessedLetters'>U:
-        <div class='letters'></div>
-      </button>
-      <button class='guessedLetters'>Ư:
-        <div class='letters'></div>
-      </button>
-      <button class='guessedLetters'>V:
-        <div class='letters'></div>
-      </button>
-      <button class='guessedLetters'>X:
-        <div class='letters'></div>
-      </button>
-      <button class='guessedLetters'>Y:
-        <div class='letters'></div>
-      </button>
+      <button class='guessedLetters'>A:</button>
+      <button class='guessedLetters'>Ă:</button>
+      <button class='guessedLetters'>Â:</button>
+      <button class='guessedLetters'>B:</button>
+      <button class='guessedLetters'>C:</button>
+      <button class='guessedLetters'>D:</button>
+      <button class='guessedLetters'>Đ:</button>
+      <button class='guessedLetters'>E:</button>
+      <button class='guessedLetters'>Ê:</button>
+      <button class='guessedLetters'>F:</button>
+      <button class='guessedLetters'>G:</button>
+      <button class='guessedLetters'>H:</button>
+      <button class='guessedLetters'>I:</button>
+      <button class='guessedLetters'>J:</button>
+      <button class='guessedLetters'>K:</button>
+      <button class='guessedLetters'>L:</button>
+      <button class='guessedLetters'>M:</button>
+      <button class='guessedLetters'>N:</button>
+      <button class='guessedLetters'>O:</button>
+      <button class='guessedLetters'>Ô:</button>
+      <button class='guessedLetters'>Ơ:</button>
+      <button class='guessedLetters'>P:</button>
+      <button class='guessedLetters'>Q:</button>
+      <button class='guessedLetters'>R:</button>
+      <button class='guessedLetters'>S:</button>
+      <button class='guessedLetters'>T:</button>
+      <button class='guessedLetters'>U:</button>
+      <button class='guessedLetters'>Ư:</button>
+      <button class='guessedLetters'>V:</button>
+      <button class='guessedLetters'>W:</button>
+      <button class='guessedLetters'>X:</button>
+      <button class='guessedLetters'>Y:</button>
+      <button class='guessedLetters'>Z:</button>
     </div>
     <div style='display: flex;width:100%;'>
       <p id='round' style='width:25%;padding:1%'></p>
@@ -406,7 +352,7 @@
     <div id='messageHistory'></div>
     <div id='messageInputRow'>
       <input type='text' id='messageInput' placeholder='Nhập tin nhắn...'>
-      <button id='sendMessageBtn' style='background:black;border:1px soid white'>Gửi</button>
+      <button id='sendMessageBtn' style='background:black;border:1px solid white'>Gửi</button>
     </div>
   </div>
   <script src="/socket.io/socket.io.js"></script>
@@ -417,7 +363,7 @@
     crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script>
     const socket = io();
-    let totalScore1 = 0, totalScore2 = 0, totalScore3 = 0;
+    let letters = ['A', 'Ă', 'Â', 'B', 'C', 'D', 'Đ', 'E', 'Ê', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'Ô', 'Ơ', 'P', 'Q', 'R', 'S', 'T', 'U', 'Ư', 'V', 'W', 'X', 'Y', 'Z'], totalScore1 = 0, totalScore2 = 0, totalScore3 = 0;
     $(() => {
       for (let i = 0; i <= 55; i++) {
         $('#puzzle').append('<div class="letter letter' + i + '">-</div>');
@@ -496,19 +442,20 @@
     });
 
     socket.on('hostPuzzle', (data) => {
+      console.log('Received hostPuzzle event:', data);
       $('.guessedLetters').each(function () {
         $(this).removeClass('active');
       });
       $('#round').text(data.round + ': ' + data.question);
       $('#explanation').text(data.explain);
-      $('#totalLetters').text('Σ: ' + Object.values(data.letterOccurence)[0]);
-      $('.letters').each(function (index) {
-        $(this).text(Object.values(data.letterOccurence)[index + 1]);
+      $('#totalLetters').text(Object.keys(data.letterOccurence[0]) + ': ' + Object.values(data.letterOccurence[0]));
+      $('.guessedLetters').each(function (index) {
+        $(this).text(Object.keys(data.letterOccurence[index + 1]) + ': ' + Object.values(data.letterOccurence[index + 1]));
       });
       for (let i = 0; i < data.puzzle.length; i++) {
-        if (data.solved[i]) {
+        if (data.solvedPuzzle[i]) {
           $('#puzzle .letter' + i).text(data.puzzle[i]);
-          $('#solvedPuzzle .letter' + i).text(data.solved[i]);
+          $('#solvedPuzzle .letter' + i).text(data.solvedPuzzle[i]);
         } else {
           $('#puzzle .letter' + i).text('');
           $('#solvedPuzzle .letter' + i).text('');

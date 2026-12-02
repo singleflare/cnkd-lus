@@ -19,6 +19,10 @@ window.addEventListener('pageshow', (event) => {
   if (event.persisted || !playerPageMatch) leavePlayerPage()
 })
 
+function spin(player){
+  socket.emit('spinWheel',player)
+}
+
 socket.on('buzzersReset', () => {
   $('#p1Slot').css('background', 'black')
   $('#p2Slot').css('background', 'black')
@@ -72,8 +76,4 @@ $('#p3Name').hover(() => {
 })
 $('#p3Name').mouseleave(() => {
   $('#wheelWeb').removeClass('zoomedInP3')
-})
-
-$('#spin').click(() => {
-  socket.emit('spinWheel')
 })

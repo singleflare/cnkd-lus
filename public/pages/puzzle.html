@@ -125,14 +125,14 @@
       left: 360px;
       top: 850px;
       width: 1200px;'>
-    <img src='../gpx/tiasang.png' id='uplight' style='position: absolute;
+    <!-- <img src='../gpx/tiasang.png' id='uplight' style='position: absolute;
     left: 393px;
     top: 859px;
     width: 200px;'>
     <img src='../gpx/tiasang.png' id='downlight' style='position: absolute;
     left: 1353px;
     top: 956px;
-    width: 200px;'>
+    width: 200px;'> -->
     <div id='catText' style='position: absolute;
     left: 400px;
     top: 884px;
@@ -166,7 +166,11 @@
       <img src='../gpx/Thanhdiemdo.png' class='color' style='position: absolute;width: 450px;'>
       <img src='../gpx/chuông đỏ.png' class='buzz'
         style='position: absolute;width: 480px;top: -20px;left: -15px;opacity: 0;'>
-      <img src='../gpx/thanhdiemxam.png' class='gray' style='position: absolute;width: 450px;opacity: 0;'>
+      <img src='../gpx/thanhdiemxam.png' class='gray1x'
+        style='position: absolute;width: 450px;opacity: 0;clip-path:inset(0 0 0 66%)'>
+      <img src='../gpx/thanhdiemxam.png' class='gray2x'
+        style='position: absolute;width: 450px;opacity: 0;clip-path:inset(0 0 0 33%)'>
+      <img src='../gpx/thanhdiemxam.png' class='gray3x' style='position: absolute;width: 450px;opacity: 0;'>
       <div id='p1Name'
         style='font-family: Lufga;position: absolute;left: 50px;top: 20px;width: 350px;text-align: center;font-size: 30pt;'>
       </div>
@@ -186,7 +190,11 @@
       <img src='../gpx/thanhdiemvang.png' class='color' style='position: absolute;width: 450px;'>
       <img src='../gpx/chuông vàng.png' class='buzz'
         style='position: absolute;width: 480px;top: -20px;left: -15px;opacity: 0;'>
-      <img src='../gpx/thanhdiemxam.png' class='gray' style='position: absolute;width: 450px;opacity: 0;'>
+      <img src='../gpx/thanhdiemxam.png' class='gray1x'
+        style='position: absolute;width: 450px;opacity: 0;clip-path:inset(0 0 0 66%)'>
+      <img src='../gpx/thanhdiemxam.png' class='gray2x'
+        style='position: absolute;width: 450px;opacity: 0;clip-path:inset(0 0 0 33%)'>
+      <img src='../gpx/thanhdiemxam.png' class='gray3x' style='position: absolute;width: 450px;opacity: 0;'>
       <div id='p2Name'
         style='font-family: Lufga;position: absolute;left: 50px;top: 20px;width: 350px;text-align: center;font-size: 30pt;'>
       </div>
@@ -206,7 +214,11 @@
       <img src='../gpx/thanhdiemxanh.png' class='color' style='position: absolute;width: 450px;'>
       <img src='../gpx/chuông xanh.png' class='buzz'
         style='position: absolute;width: 480px;top: -20px;left: -15px;opacity: 0;'>
-      <img src='../gpx/thanhdiemxam.png' class='gray' style='position: absolute;width: 450px;opacity: 0;'>
+      <img src='../gpx/thanhdiemxam.png' class='gray1x'
+        style='position: absolute;width: 450px;opacity: 0;clip-path:inset(0 0 0 66%)'>
+      <img src='../gpx/thanhdiemxam.png' class='gray2x'
+        style='position: absolute;width: 450px;opacity: 0;clip-path:inset(0 0 0 33%)'>
+      <img src='../gpx/thanhdiemxam.png' class='gray3x' style='position: absolute;width: 450px;opacity: 0;'>
       <div id='p3Name'
         style='font-family: Lufga;position: absolute;left: 50px;top: 20px;width: 350px;text-align: center;font-size: 30pt;'>
       </div>
@@ -423,12 +435,12 @@
         }, 500, 'swing', () => {
           $('#catContainer').css('opacity', '0')
         })
-        $('#uplight').stop().css({
-          'opacity': 1, 'left': '393px'
-        })
-        $('#downlight').stop().css({
-          'opacity': 1, 'left': '1353px'
-        })
+        // $('#uplight').stop().css({
+        //   'opacity': 1, 'left': '393px'
+        // })
+        // $('#downlight').stop().css({
+        //   'opacity': 1, 'left': '1353px'
+        // })
       }
       else {
         if (catType == 'normal') {
@@ -450,12 +462,12 @@
         $('#catContainer').animate({
           top: '0px'
         }, 500, 'swing')
-        $('#uplight').animate({
-          'opacity': 0, 'left': '1353px'
-        }, 60000, 'linear')
-        $('#downlight').animate({
-          'opacity': 0, 'left': '393px'
-        }, 60000, 'linear')
+        // $('#uplight').animate({
+        //   'opacity': 0, 'left': '1353px'
+        // }, 60000, 'linear')
+        // $('#downlight').animate({
+        //   'opacity': 0, 'left': '393px'
+        // }, 60000, 'linear')
       }
     }
 
@@ -659,16 +671,30 @@
       }
     })
     socket.on('setPlayerQualify', (player, state) => {
-      $('#p' + player + 'ScoreContainer .color,#p' + player + 'ScoreContainer .gray').css('opacity', 0)
-      $('#p' + player + 'ScoreContainer .' + (state ? 'gray' : 'color')).css('opacity', 1)
-      $('#p' + player + 'Name,#p' + player + 'Score').css('opacity', state ? 0.1 : 1)
+      $('#p' + player + 'ScoreContainer .color,#p' + player + 'ScoreContainer .gray1x,#p' + player + 'ScoreContainer .gray2x,#p' + player + 'ScoreContainer .gray3x,#p' + player + 'Name,#p' + player + 'Score').css('opacity', 0)
+      if (state == 0) {
+        $('#p' + player + 'ScoreContainer .color').css('opacity', 1)
+        $('#p' + player + 'Name,#p' + player + 'Score').css('opacity', 1)
+      }
+      else if (state == 1) {
+        $('#p' + player + 'ScoreContainer .color,#p' + player + 'ScoreContainer .gray1x').css('opacity', 1)
+        $('#p' + player + 'Name,#p' + player + 'Score').css('opacity', 1)
+      }
+      else if (state == 2) {
+        $('#p' + player + 'ScoreContainer .color,#p' + player + 'ScoreContainer .gray2x').css('opacity', 1)
+        $('#p' + player + 'Name,#p' + player + 'Score').css('opacity', 1)
+      }
+      else {
+        $('#p' + player + 'ScoreContainer .gray3x').css('opacity', 1)
+        $('#p' + player + 'Name,#p' + player + 'Score').css('opacity', 0.1)
+      }
     })
     socket.on('buzzed', player => {
       $('#p' + player + 'ScoreContainer .buzz').css('opacity', 1)
       for (let i = 1; i <= 3; i++) {
         if (i != player) {
-          $('#p' + i + 'ScoreContainer .color,#p' + i + 'ScoreContainer .gray').css('opacity', 0)
-          $('#p' + i + 'ScoreContainer .gray').css('opacity', 1)
+          $('#p' + i + 'ScoreContainer .color,#p' + i + 'ScoreContainer .gray3x').css('opacity', 0)
+          $('#p' + i + 'ScoreContainer .gray3x').css('opacity', 1)
           $('#p' + i + 'Name,#p' + i + 'Score').css('opacity', 0.1)
         }
       }
@@ -676,13 +702,13 @@
     socket.on('buzzersReset', player => {
       $('.buzz').css('opacity', 0)
       for (let i = 1; i <= 3; i++) {
-        $('.gray').css('opacity', 0)
+        $('.gray3x').css('opacity', 0)
         $('#p' + i + 'Name,#p' + i + 'Score,.color').css('opacity', 1)
       }
     })
     socket.on('show3Categories', (categories) => {
       $('#threeCatArea').css('opacity', 1).animate({
-        top: '-100px'
+        top: '-250px'
       }, 1000)
       $('#threeCatArea span:nth-child(5)').text(categories[0])
       $('#threeCatArea span:nth-child(6)').text(categories[1])

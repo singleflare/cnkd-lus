@@ -300,16 +300,83 @@
       </tbody>
     </table>
     <div class='flexContainer'>
-      <div id='puzzle'
-        style='display:grid;grid-template-columns: repeat(14, 1fr);grid-template-rows: repeat(4, 1fr);padding-top:10px;padding-right:10px'>
-      </div>
       <div id='solvedPuzzle'
         style='display:grid;grid-template-columns: repeat(14, 1fr);grid-template-rows: repeat(4, 1fr);padding-top:10px;padding-left:10px'>
       </div>
+      <table id='playerStats' style='width:100%;text-align:center;'>
+        <tbody>
+          <tr>
+            <th style='width:140px'></th>
+            <th>NC1</th>
+            <th>NC2</th>
+            <th>NC3</th>
+          </tr>
+          <tr>
+            <th>Số lần quay</th>
+            <td>
+              <span>0</span>
+            </td>
+            <td>
+              <span>0</span>
+            </td>
+            <td>
+              <span>0</span>
+            </td>
+          </tr>
+          <tr>
+            <th>Số lần MĐ</th>
+            <td>
+              <span>0</span>
+            </td>
+            <td>
+              <span>0</span>
+            </td>
+            <td>
+              <span>0</span>
+            </td>
+          </tr>
+          <tr>
+            <th>Số lần ML</th>
+            <td>
+              <span>0</span>
+            </td>
+            <td>
+              <span>0</span>
+            </td>
+            <td>
+              <span>0</span>
+            </td>
+          </tr>
+          <tr>
+            <th>Số lần đúng</th>
+            <td>
+              <span>0</span>
+            </td>
+            <td>
+              <span>0</span>
+            </td>
+            <td>
+              <span>0</span>
+            </td>
+          </tr>
+          <tr>
+            <th>Số lần sai</th>
+            <td>
+              <span>0</span>
+            </td>
+            <td>
+              <span>0</span>
+            </td>
+            <td>
+              <span>0</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </div>
     <div id='guessedLetters'
       style='display:grid;grid-template-columns: repeat(17, 1fr);grid-template-rows: repeat(2, 1fr);padding-top:10px'>
-      <div id='totalLetters' style='color:white'>Σ:</div>
+      <div id='totalLetters' style='color:white'>Tổng:</div>
       <button class='guessedLetters'>A:</button>
       <button class='guessedLetters'>Ă:</button>
       <button class='guessedLetters'>Â:</button>
@@ -480,6 +547,17 @@
     })
     $('thead tr th:nth-child(4)').mouseleave(() => {
       $('#wheelWeb').removeClass('zoomedInP3')
+    })
+
+    let statMap = new Map([
+      ['spins', 2],
+      ['mdTimes', 3],
+      ['mlTimes', 4],
+      ['correctTimes', 5],
+      ['wrongTimes', 6]
+    ])
+    socket.on('updateClientPlayerStats', (player, stat, puzzleNumber, statValue) => {
+      $('#playerStats tr:nth-child(' + statMap.get(stat) + ') td:nth-child(' + (player + 1) + ') span').text(statValue)
     })
   </script>
 </body>

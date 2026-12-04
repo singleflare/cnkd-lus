@@ -689,7 +689,7 @@ io.on('connection',(socket)=>{
   socket.on('spinWheel',(player)=>{
     // score[`p${player}`].stats.spins[puzzleNumber]++
     // io.emit('updateClientPlayerStats',player,'spins',puzzleNumber,score[`p${player}`].stats.spins[puzzleNumber])
-    console.log('spinWheel', player, score[`p${player}`].stats.spins[puzzleNumber])
+    //console.log('spinWheel', player, score[`p${player}`].stats.spins[puzzleNumber])
     currentRotation += getRandomInt(1440, 1800)
     bigMoneyPrizeIndex = getRandomInt(0, bigMoneyPrizes.length)
     io.emit('changeBigMoneyPrize', bigMoneyPrizes[bigMoneyPrizeIndex])

@@ -1506,6 +1506,7 @@
       }
     })
     $('#ksPlus').click(() => {
+      socket.emit('playSound', '../sounds/addMoneyToKs.mp3')
       socket.emit('updateScoreboard', 'plus', 'ks', parseInt($('#ksScoreInput').val()))
     })
     $('#ksClear').click(() => {
@@ -1971,6 +1972,7 @@
       socket.emit('revealPuzzleImmediate')
       socket.emit('openRandomFortuneFrenzy')
       socket.emit('startTimer', 30)
+      socket.emit('playSound', '../sounds/fortunefrenzy30s.m4a')
     })
     $('#solveAndNextFFPuzzle').click(() => {
       socket.emit('solvePuzzle', 'immediate')

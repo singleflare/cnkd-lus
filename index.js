@@ -687,8 +687,8 @@ io.on('connection',(socket)=>{
     return Math.floor(Math.random() * (maxFloored - minCeiled) + minCeiled);
   }
   socket.on('spinWheel',(player)=>{
-    score[`p${player}`].stats.spins[puzzleNumber]++
-    io.emit('updateClientPlayerStats',player,'spins',puzzleNumber,score[`p${player}`].stats.spins[puzzleNumber])
+    // score[`p${player}`].stats.spins[puzzleNumber]++
+    // io.emit('updateClientPlayerStats',player,'spins',puzzleNumber,score[`p${player}`].stats.spins[puzzleNumber])
     console.log('spinWheel', player, score[`p${player}`].stats.spins[puzzleNumber])
     currentRotation += getRandomInt(1440, 1800)
     bigMoneyPrizeIndex = getRandomInt(0, bigMoneyPrizes.length)

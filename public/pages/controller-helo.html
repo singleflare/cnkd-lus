@@ -487,7 +487,7 @@
       <div class='flexContainer'>
         <button id='spinWheel'>Quay nón</button>
         <button id='spinBonusWheel'>Quay nón đặc biệt</button>
-        <button id='resetWheel'>Reset nón về 0 độ</button>
+        <!-- <button id='resetWheel'>Reset nón về 0 độ</button> -->
       </div>
       <div class='flexContainer'>
         <button id='showWheel1'>Vòng 1</button>
@@ -1080,7 +1080,7 @@
           break
         case 'GM':
           socket.emit('playSound', '../sounds/mainsolve.m4a')
-          socket.emit('solvePuzzle', 'giaima')
+          socket.emit('solvePuzzle', 'normal')
           setTimeout(() => {
             socket.emit('playSound', '../sounds/cbgm.mp3')
           }, 3000)
@@ -1993,61 +1993,72 @@
       socket.emit('playSound', '../sounds/fortunefrenzy30s.m4a')
     })
     $('#solveAndNextFFPuzzle').click(() => {
-      socket.emit('solvePuzzle', 'immediate')
-      $('#scoreboard div').css('background-color', 'black')
-      socket.emit('resetBuzzers')
-      setTimeout(() => {
-        if (puzzleNumber < puzzles.length - 1) {
-          puzzleNumber++
-          for (let i = 0; i <= 55; i++) {
-            $('#letterBtn' + i).off('click')
-            $('#letterBtn' + i).text('')
-            $('#letterBtn' + i).prop('disabled', false)
-            if (puzzles[puzzleNumber][i] != '') {
-              $('#letterBtn' + i).text(puzzles[puzzleNumber][i])
-              $('#letterBtn' + i).on('click', () => {
-                socket.emit('reveal', i)
-              })
+      if (types[puzzleNumber + 1] == 'FF') {
+        socket.emit('solvePuzzle', 'immediate')
+        $('#scoreboard div').css('background-color', 'black')
+        socket.emit('resetBuzzers')
+        setTimeout(() => {
+          if (puzzleNumber < puzzles.length - 1) {
+            puzzleNumber++
+            for (let i = 0; i <= 55; i++) {
+              $('#letterBtn' + i).off('click')
+              $('#letterBtn' + i).text('')
+              $('#letterBtn' + i).prop('disabled', false)
+              if (puzzles[puzzleNumber][i] != '') {
+                $('#letterBtn' + i).text(puzzles[puzzleNumber][i])
+                $('#letterBtn' + i).on('click', () => {
+                  socket.emit('reveal', i)
+                })
+              }
+              else {
+                $('#letterBtn' + i).on('click', () => {
+                  socket.emit('playSound', '../sounds/sai.mp3')
+                })
+              }
             }
-            else {
-              $('#letterBtn' + i).on('click', () => {
-                socket.emit('playSound', '../sounds/sai.mp3')
-              })
-            }
+            socket.emit('puzzle', { puzzle: puzzles[puzzleNumber], solvedPuzzle: solvedPuzzles[puzzleNumber], solvedPuzzleAfterGiaima: solvedPuzzlesAfterGiaima[puzzleNumber], question: questions[puzzleNumber], explain: explains[puzzleNumber], letterOccurence: letterOccurences[puzzleNumber], round: rounds[puzzleNumber], puzzleNumber: puzzleNumber })
           }
-          socket.emit('puzzle', { puzzle: puzzles[puzzleNumber], solvedPuzzle: solvedPuzzles[puzzleNumber], solvedPuzzleAfterGiaima: solvedPuzzlesAfterGiaima[puzzleNumber], question: questions[puzzleNumber], explain: explains[puzzleNumber], letterOccurence: letterOccurences[puzzleNumber], round: rounds[puzzleNumber], puzzleNumber: puzzleNumber })
-        }
-        socket.emit('revealPuzzleImmediate')
-        socket.emit('openRandomFortuneFrenzy')
-      }, 500)
+          socket.emit('revealPuzzleImmediate')
+          socket.emit('openRandomFortuneFrenzy')
+        }, 500)
+      }
+      else {
+        socket.emit('playSound', '../sounds/tossupsolve.mp3')
+        socket.emit('solvePuzzle', 'tossup')
+      }
     })
     $('#wrongAndNextFFPuzzle').click(() => {
-      $('#scoreboard div').css('background-color', 'black')
-      socket.emit('resetBuzzers')
-      setTimeout(() => {
-        if (puzzleNumber < puzzles.length - 1) {
-          puzzleNumber++
-          for (let i = 0; i <= 55; i++) {
-            $('#letterBtn' + i).off('click')
-            $('#letterBtn' + i).text('')
-            $('#letterBtn' + i).prop('disabled', false)
-            if (puzzles[puzzleNumber][i] != '') {
-              $('#letterBtn' + i).text(puzzles[puzzleNumber][i])
-              $('#letterBtn' + i).on('click', () => {
-                socket.emit('reveal', i)
-              })
+      if (types[puzzleNumber + 1] == 'FF') {
+        $('#scoreboard div').css('background-color', 'black')
+        socket.emit('resetBuzzers')
+        setTimeout(() => {
+          if (puzzleNumber < puzzles.length - 1) {
+            puzzleNumber++
+            for (let i = 0; i <= 55; i++) {
+              $('#letterBtn' + i).off('click')
+              $('#letterBtn' + i).text('')
+              $('#letterBtn' + i).prop('disabled', false)
+              if (puzzles[puzzleNumber][i] != '') {
+                $('#letterBtn' + i).text(puzzles[puzzleNumber][i])
+                $('#letterBtn' + i).on('click', () => {
+                  socket.emit('reveal', i)
+                })
+              }
+              else {
+                $('#letterBtn' + i).on('click', () => {
+                  socket.emit('playSound', '../sounds/sai.mp3')
+                })
+              }
             }
-            else {
-              $('#letterBtn' + i).on('click', () => {
-                socket.emit('playSound', '../sounds/sai.mp3')
-              })
-            }
+            socket.emit('puzzle', { puzzle: puzzles[puzzleNumber], solvedPuzzle: solvedPuzzles[puzzleNumber], solvedPuzzleAfterGiaima: solvedPuzzlesAfterGiaima[puzzleNumber], question: questions[puzzleNumber], explain: explains[puzzleNumber], letterOccurence: letterOccurences[puzzleNumber], round: rounds[puzzleNumber], puzzleNumber: puzzleNumber })
           }
-          socket.emit('puzzle', { puzzle: puzzles[puzzleNumber], solvedPuzzle: solvedPuzzles[puzzleNumber], solvedPuzzleAfterGiaima: solvedPuzzlesAfterGiaima[puzzleNumber], question: questions[puzzleNumber], explain: explains[puzzleNumber], letterOccurence: letterOccurences[puzzleNumber], round: rounds[puzzleNumber], puzzleNumber: puzzleNumber })
-        }
-        socket.emit('revealPuzzleImmediate')
-        socket.emit('openRandomFortuneFrenzy')
-      }, 500)
+          socket.emit('revealPuzzleImmediate')
+          socket.emit('openRandomFortuneFrenzy')
+        }, 500)
+      }
+      else {
+        socket.emit('playSound', '../sounds/tossupsolve.mp3')
+      }
     })
 
     $('#randomizePtOnWheel').click(() => {

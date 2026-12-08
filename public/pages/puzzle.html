@@ -236,13 +236,13 @@
     </div>
   </div>
   <div id='timerContainer' style='position: relative;top: 843px;left: 240px;opacity:0;'>
-    <img src='../gpx/ô chữ hiện.png' style='position:relative;width:130px'>
+    <img src='../gpx/ffTimer.png' style='position:relative;width:130px'>
     <span id='timerText' style='position: absolute;
-    font-family: helve;
-    font-size: 80pt;
-    color: black;
+    font-family: lufga;
+    font-size: 60pt;
+    color: white;
     left: 0px;
-    top: 15px;
+    top: 10px;
     width: 130px;
     text-align: center;'>30</span>
   </div>
@@ -432,7 +432,7 @@
       if (catType == 'hide') {
         $('#catContainer').animate({
           top: '240px'
-        }, 500, 'swing', () => {
+        }, 500, 'linear', () => {
           $('#catContainer').css('opacity', '0')
         })
         // $('#uplight').stop().css({
@@ -461,7 +461,7 @@
         $('#catText').text(category)
         $('#catContainer').animate({
           top: '0px'
-        }, 500, 'swing')
+        }, 500, 'linear')
         // $('#uplight').animate({
         //   'opacity': 0, 'left': '1353px'
         // }, 60000, 'linear')
@@ -558,7 +558,7 @@
         }, 10)
         $('#leftBonusArea').animate({
           left: '-1100px'
-        }, 1500, 'swing', () => {
+        }, 1500, 'linear', () => {
           $('#leftBonusArea span:nth-child(3)').text('')
           $('#leftBonusArea span:nth-child(4)').text('')
           $('#leftBonusArea span:nth-child(5)').text('')
@@ -567,7 +567,7 @@
         })
         $('#rightBonusArea').animate({
           left: '1920px'
-        }, 1500, 'swing', () => {
+        }, 1500, 'linear', () => {
           $('#rightBonusArea span:nth-child(2)').text('')
           $('#rightBonusArea span:nth-child(3)').text('')
           $('#rightBonusArea span:nth-child(4)').text('')
@@ -619,30 +619,30 @@
     socket.on('showKs', () => {
       $('#ksContainer').animate({
         'left': '40px'
-      }, 500, 'swing')
+      }, 500, 'linear')
       $('#p1ScoreContainer').animate({
         'left': '580px'
-      }, 500, 'swing')
+      }, 500, 'linear')
       $('#p2ScoreContainer').animate({
         'left': '1010px'
-      }, 500, 'swing')
+      }, 500, 'linear')
       $('#p3ScoreContainer').animate({
         'left': '1440px'
-      }, 500, 'swing')
+      }, 500, 'linear')
     })
     socket.on('hideKs', () => {
       $('#ksContainer').animate({
         'left': '-500px'
-      }, 500, 'swing')
+      }, 500, 'linear')
       $('#p1ScoreContainer').animate({
         'left': '310px'
-      }, 500, 'swing')
+      }, 500, 'linear')
       $('#p2ScoreContainer').animate({
         'left': '740px'
-      }, 500, 'swing')
+      }, 500, 'linear')
       $('#p3ScoreContainer').animate({
         'left': '1170px'
-      }, 500, 'swing')
+      }, 500, 'linear')
     })
 
     /*socket.on('openRandomTossup', () => {
@@ -732,7 +732,7 @@
       $('#category').text(catName)
       $('#leftBonusArea').animate({
         left: '-170px'
-      }, 1500, 'swing')
+      }, 1500, 'linear')
       setTimeout(() => {
         $('#leftBonusArea span:nth-child(3)').text('N')
       }, 500)
@@ -751,13 +751,13 @@
       setTimeout(() => {
         $('#rightBonusArea').css('opacity', 1).animate({
           left: '1250px'
-        }, 1500, 'swing')
+        }, 1500, 'linear')
       }, 2500)
     })
     socket.on('hideBonusGraphics', () => {
       $('#leftBonusArea').animate({
         left: '-1100px'
-      }, 1500, 'swing', () => {
+      }, 1500, 'linear', () => {
         $('#leftBonusArea span:nth-child(3)').text('')
         $('#leftBonusArea span:nth-child(4)').text('')
         $('#leftBonusArea span:nth-child(5)').text('')
@@ -766,7 +766,7 @@
       })
       $('#rightBonusArea').animate({
         left: '1920px'
-      }, 1500, 'swing', () => {
+      }, 1500, 'linear', () => {
         $('#rightBonusArea span:nth-child(2)').text('')
         $('#rightBonusArea span:nth-child(3)').text('')
         $('#rightBonusArea span:nth-child(4)').text('')
@@ -806,29 +806,29 @@
     socket.on('showScoreboard', () => {
       $('#p1ScoreContainer, #p2ScoreContainer, #p3ScoreContainer').animate({
         'top': '15px'
-      }, 500, 'swing')
+      }, 500, 'linear')
     })
     socket.on('hideScoreboard', () => {
       $('#p1ScoreContainer, #p2ScoreContainer, #p3ScoreContainer').animate({
         'top': '-200px'
-      }, 500, 'swing')
+      }, 500, 'linear')
     })
     socket.on('showSt', () => {
       $('#p1ScoreContainer, #p2ScoreContainer, #p3ScoreContainer').animate({
         'top': '-200px'
-      }, 500, 'swing', () => {
+      }, 500, 'linear', () => {
         $('#stContainer').animate({
           'top': '50px'
-        }, 500, 'swing')
+        }, 500, 'linear')
       })
     })
     socket.on('hideSt', () => {
       $('#stContainer').animate({
         'top': '-200px'
-      }, 500, 'swing', () => {
+      }, 500, 'linear', () => {
         $('#p1ScoreContainer, #p2ScoreContainer, #p3ScoreContainer').animate({
           'top': '15px'
-        }, 500, 'swing')
+        }, 500, 'linear')
       })
     })
     socket.on('startTimer', (time) => {

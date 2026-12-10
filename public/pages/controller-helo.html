@@ -1993,8 +1993,9 @@
       socket.emit('playSound', '../sounds/fortunefrenzy30s.m4a')
     })
     $('#solveAndNextFFPuzzle').click(() => {
+      socket.emit('solvePuzzle', 'immediate')
       if (types[puzzleNumber + 1] == 'FF') {
-        socket.emit('solvePuzzle', 'immediate')
+        socket.emit('playSound', '../sounds/dingFF.mp3')
         $('#scoreboard div').css('background-color', 'black')
         socket.emit('resetBuzzers')
         setTimeout(() => {
@@ -2028,7 +2029,9 @@
       }
     })
     $('#wrongAndNextFFPuzzle').click(() => {
+      socket.emit('solvePuzzle', 'immediate')
       if (types[puzzleNumber + 1] == 'FF') {
+        socket.emit('playSound', '../sounds/sai.mp3')
         $('#scoreboard div').css('background-color', 'black')
         socket.emit('resetBuzzers')
         setTimeout(() => {
